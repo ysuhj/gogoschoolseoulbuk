@@ -265,6 +265,11 @@ details.changes summary{cursor:pointer;font-weight:700}
 .modebar button[aria-pressed="true"]{border-color:var(--sky);background:var(--sky);color:var(--sky-ink)}
 .modebar button[aria-pressed="true"] small{color:inherit;opacity:.9}
 .pickcount{font-weight:700;color:var(--sky);margin:10px 0 0;min-height:1.4em}
+/* 결과·원인 화면의 사진: 색칠한 칸(빗금) 보기/숨기기 */
+.hatch-bar{display:flex;justify-content:flex-end;margin:0 0 8px}
+.hatch-btn{border:2px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;font-weight:700;font-size:.92rem}
+.hatch-btn[aria-pressed="true"]{border-color:var(--sun);background:var(--sun);color:var(--sun-ink)}
+.grate-wrap.viewonly.nohatch .grate{display:none}
 </style>
 </head>
 <body>
@@ -544,6 +549,21 @@ details.changes summary{cursor:pointer;font-weight:700}
   const detailPart = r => Object.fromEntries(DETAIL_KEYS.filter(k => r[k] !== undefined).map(k => [k, r[k]]));
   const COLS = 4, ROWS = 4; // 막힘 정도 색칠 칸: 4×4 = 16칸
   // 예전 기록은 4×3(12칸)이었어요. grid 값이 없으면 칠한 칸 번호로 짐작해요.
+  // 결과·원인 화면에서 사진 위 색칠한 칸(빗금)을 보일지 — 처음엔 사진이 잘 보이게 숨겨요
+  let showHatch = (() => { try { return localStorage.getItem("drain-hatch") === "1"; } catch { return false; } })();
+  function viewPhoto(src, r, cellsOn) {
+    const on = new Set(cellsOn ? (r.cells || []) : []), rr = rowsOf(r); let cells = "";
+    for (let i = 0; i < COLS*rr; i++) cells += `<div class="cell${on.has(i) ? " on" : ""}" style="cursor:default"></div>`;
+    const btn = cellsOn && on.size ? `<div class="hatch-bar"><button type="button" class="hatch-btn" aria-pressed="${showHatch}">${showHatch ? "🟨 색칠한 칸 숨기기" : "🟨 색칠한 칸 보기"}</button></div>` : "";
+    return btn + `<div class="grate-wrap viewonly${showHatch ? "" : " nohatch"}" style="touch-action:auto"><img src="${esc(src)}" alt="빗물받이 사진"><div class="grate" style="grid-template-columns:repeat(${COLS},1fr);grid-template-rows:repeat(${rr},1fr)">${cells}</div></div>`;
+  }
+  document.addEventListener("click", e => {
+    if (!e.target.closest(".hatch-btn")) return;
+    showHatch = !showHatch;
+    try { localStorage.setItem("drain-hatch", showHatch ? "1" : "0"); } catch {}
+    document.querySelectorAll(".grate-wrap.viewonly").forEach(w => w.classList.toggle("nohatch", !showHatch));
+    document.querySelectorAll(".hatch-btn").forEach(b => { b.setAttribute("aria-pressed", String(showHatch)); b.textContent = showHatch ? "🟨 색칠한 칸 숨기기" : "🟨 색칠한 칸 보기"; });
+  });
   const rowsOf = r => r.grid === 16 || (r.cells || []).some(i => i >= 12) ? 4 : r.grid === 12 || r.grid == null ? 3 : ROWS;
   const groupEmoji = t => (GROUPS.find(g => g[0] === t) || [,"👥"])[1];
 
@@ -1185,11 +1205,8 @@ details.changes summary{cursor:pointer;font-weight:700}
     if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open","");
     const full = await fullPhoto(r);
     const ph = $("#dlgPhoto"); if (!ph || !dlg.open) return;
-    const on = new Set(done ? (r.cells || []) : []); let cells = "";
-    const rr = rowsOf(r);
-    for (let i = 0; i < COLS*rr; i++) cells += `<div class="cell${on.has(i) ? " on" : ""}" style="cursor:default"></div>`;
     const src = full || r.thumb; if (!src) return;
-    ph.innerHTML = `<div class="grate-wrap" style="touch-action:auto"><img src="${esc(src)}" alt="빗물받이 사진"><div class="grate" style="grid-template-columns:repeat(${COLS},1fr);grid-template-rows:repeat(${rr},1fr)">${cells}</div></div>`;
+    ph.innerHTML = viewPhoto(src, r, done);
   }
   async function fullPhoto(r) {
     let full = state.photoCache.get(r.id) || "";
@@ -1272,9 +1289,7 @@ details.changes summary{cursor:pointer;font-weight:700}
     const full = await fullPhoto(r);
     if (state.rId !== id) return;
     const src = full || r.thumb; if (!src) return;
-    const on = new Set(r.cells || []), rr = rowsOf(r); let cells = "";
-    for (let i = 0; i < COLS*rr; i++) cells += `<div class="cell${on.has(i) ? " on" : ""}" style="cursor:default"></div>`;
-    $("#rPhoto").innerHTML = `<div class="grate-wrap" style="touch-action:auto"><img src="${esc(src)}" alt="빗물받이 사진"><div class="grate" style="grid-template-columns:repeat(${COLS},1fr);grid-template-rows:repeat(${rr},1fr)">${cells}</div></div>`;
+    $("#rPhoto").innerHTML = viewPhoto(src, r, true);
   }
   $("#rBack").onclick = () => showRList();
   $("#rListBtn").onclick = () => showRList();
