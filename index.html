@@ -270,6 +270,30 @@ details.changes summary{cursor:pointer;font-weight:700}
 .hatch-btn{border:2px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;font-weight:700;font-size:.92rem}
 .hatch-btn[aria-pressed="true"]{border-color:var(--sun);background:var(--sun);color:var(--sun-ink)}
 .grate-wrap.viewonly.nohatch .grate{display:none}
+/* 주변 사진 여러 장 */
+.xbox{background:var(--surface2);border-radius:16px;padding:12px 14px;margin:0 0 16px}
+.xbox h3{margin:0 0 4px;font-family:var(--display);font-weight:400;font-size:1.25rem}
+.xbox .hint2{margin:0 0 10px;color:var(--muted);font-size:.92rem}
+.xbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.xbtns .big{width:auto;min-height:54px;font-size:1.2rem;padding:10px 18px;flex:1}
+.xshots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:10px 0 0}
+.xshot{position:relative;border-radius:12px;overflow:hidden;border:2px solid var(--line);aspect-ratio:1;background:var(--surface)}
+.xshot img{width:100%;height:100%;object-fit:cover;display:block}
+.xshot button{position:absolute;top:4px;right:4px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.62);color:#fff;font-size:1rem;cursor:pointer}
+.xview{margin:12px 0 4px}
+.xview h4{margin:0 0 6px;font-size:1rem}
+.xgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.xgrid img{width:100%;border-radius:12px;aspect-ratio:4/3;object-fit:cover;cursor:zoom-in;background:var(--surface2);display:block}
+.xgrid img.big{grid-column:1/-1;aspect-ratio:auto;object-fit:contain;cursor:zoom-out}
+
+/* 🌐 언어 고르기 */
+.top-inner{position:relative}
+.brand{flex-wrap:wrap;padding-right:8.2rem}
+:root:not([lang="ko"]) .brand{font-size:1.3rem}
+.langsel{position:absolute;top:10px;right:12px;margin:0;min-height:34px;height:34px;padding:2px 8px;border:2px solid rgba(255,255,255,.55);border-radius:12px;background:rgba(255,255,255,.18);color:inherit;font-family:var(--body);font-size:.85rem;font-weight:700;max-width:9.5em;cursor:pointer}
+.langsel option{color:#173042;background:#fff}
+:root[lang="vi"],:root[lang="ru"],:root[lang="zh"]{--display:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+:root:is([lang="vi"],[lang="ru"],[lang="zh"]) :is(.brand,.tab,.q,.big,.sec-h,.mini h3,.xbox h3,.face .t,.hero,.panel h3,.box-head h2,.dlg-head h3,.fbox .c,.modebar button){font-weight:700}
 </style>
 </head>
 <body>
@@ -299,6 +323,7 @@ details.changes summary{cursor:pointer;font-weight:700}
         <div class="row"><button type="button" class="go" id="resumeGo">이어서 하기</button><button type="button" class="no" id="resumeNo">새로 하기</button></div>
       </div>
       <h2 class="q">출발 전에 약속해요!</h2>
+      <p class="small" style="margin:-4px 0 8px;text-align:right">🔖 v3 · 🌐</p>
       <p class="sub">안전하게 조사해야 진짜 탐험대예요.</p>
       <ul class="promise">
         <li><span class="e" aria-hidden="true">🚸</span>인도로만 다니고 찻길로 내려가지 않아요. 찻길 쪽 빗물받이는 인도에서 찍어요.</li>
@@ -380,6 +405,19 @@ details.changes summary{cursor:pointer;font-weight:700}
     <div class="card step hide" data-step="5">
       <h2 class="q">주변은 어떤 곳이에요?</h2>
       <p class="sub">사진 속 빗물받이 주변을 떠올리고, 아래 지도도 살펴본 다음 <b>해당하는 곳을 모두</b> 골라요. 여러 개 골라도 돼요.</p>
+      <div class="xbox">
+        <h3>📷 주변 사진</h3>
+        <p class="hint2">빗물받이 주변(가게, 나무, 길 등)을 찍어 두면 교실에서 원인을 생각할 때 도움이 돼요. 여러 장 찍을 수 있고(최대 5장), 안 찍어도 돼요.</p>
+        <div class="xbtns">
+          <label class="big sun" for="xCam"><span aria-hidden="true">📷</span> 주변 찍기</label>
+          <button type="button" class="link" id="xAlbum">사진첩에서 여러 장 고르기</button>
+        </div>
+        <input class="visually-hidden" type="file" id="xCam" accept="image/*" capture="environment">
+        <input class="visually-hidden" type="file" id="xFile" accept="image/*" multiple>
+        <div class="xshots" id="xShots"></div>
+        <button type="button" class="check hide" id="xOk" aria-pressed="false" style="margin-top:10px"><span class="box" aria-hidden="true"></span><span>주변 사진에 사람 얼굴이나 자동차 번호판이 없어요</span></button>
+        <div class="say" id="xSay"></div>
+      </div>
       <div id="envMap" class="envmap" aria-label="빗물받이 주변 지도"></div>
       <p class="envcap">📍가 이 빗물받이 자리예요. 주변에 가게, 버스정류장, 큰길, 공원이 있는지 사진과 지도를 함께 살펴봐요.</p>
       <div class="tiles three" id="envTiles"></div>
@@ -415,6 +453,7 @@ details.changes summary{cursor:pointer;font-weight:700}
       <div class="card" style="margin-bottom:14px">
         <h2 class="q" style="font-size:1.4rem">밖에서 본 것</h2>
         <div id="rPhoto"></div>
+        <div id="rExtras"></div>
         <ul class="facts" id="rFacts"></ul>
       </div>
       <div class="card">
@@ -462,7 +501,7 @@ details.changes summary{cursor:pointer;font-weight:700}
       <div class="r"><button type="button" class="sbtn" id="csvBtn">⬇️ 표로 내려받기(CSV)</button><button type="button" class="sbtn" data-refresh>🔄 새로 보기</button></div>
     </div>
     <div id="resultsBody"></div>
-    <details class="teacher" id="teacherBox">
+    <details class="teacher" id="teacherBox" data-noi18n>
       <summary>👩‍🏫 선생님 메뉴</summary>
       <div id="teacherIn"></div>
       <details class="changes">
@@ -486,6 +525,7 @@ details.changes summary{cursor:pointer;font-weight:700}
           <li><b>주변 환경 꼭 고르기</b> <span class="cx">[6~7, 11~12차시]</span><br><span class="was">기존: 고르지 않아도 저장됨</span><br>변경: 환경별 분석에 꼭 필요해서 하나를 골라야 넘어가요.</li>
         </ol>
         <p class="small">⚠️ 이 앱은 새 저장소(Code.gs)를 써야 해요. 기존 저장소 자료는 옮겨지지 않아요.</p>
+        <p class="small">🔖 앱 버전: <b>v3 · 🌐</b></p>
       </details>
     </details>
   </section>
@@ -500,6 +540,546 @@ details.changes summary{cursor:pointer;font-weight:700}
 
 <dialog id="detail" aria-labelledby="dlgTitle"><div class="dlg" id="dlgBody"></div></dialog>
 
+<script>
+/* ===== 🌐 다국어 (한국어 · English · 中文 · Tiếng Việt · Русский) =====
+   화면에 보이는 글자만 바꿔요. 저장되는 기록·CSV·선생님 메뉴는 한국어 그대로예요.
+   번역을 고치거나 더하려면 아래 D(문장), H(굵은 글씨가 섞인 문장), P(숫자가 들어간 문장)를 고치면 돼요.
+   배열 순서: [English, 中文, Tiếng Việt, Русский] */
+(function () {
+  "use strict";
+  const LANGS = [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["vi", "Tiếng Việt"], ["ru", "Русский"]];
+
+  const D = {
+    // ---- 머리말·탭 ----
+    "빗물받이 탐험대": ["Storm Drain Explorers", "雨水口探险队", "Đội thám hiểm cống thoát nước", "Исследователи ливнёвок"],
+    "불러오는 중…": ["Loading…", "加载中…", "Đang tải…", "Загрузка…"],
+    "불러오는 중이에요… ⏳": ["Loading… ⏳", "加载中… ⏳", "Đang tải… ⏳", "Загрузка… ⏳"],
+    "불러오기 실패": ["Couldn't load", "加载失败", "Không tải được", "Не удалось загрузить"],
+    "조사하기": ["Survey", "调查", "Khảo sát", "Исследование"],
+    "지도": ["Map", "地图", "Bản đồ", "Карта"],
+    "결과": ["Results", "结果", "Kết quả", "Итоги"],
+    "우리 반 결과": ["Our class results", "我们班的结果", "Kết quả của lớp", "Итоги класса"],
+    "화면": ["Screens", "页面", "Màn hình", "Экраны"],
+    "활동 고르기": ["Choose an activity", "选择活动", "Chọn hoạt động", "Выбор занятия"],
+    "원인 살펴보기": ["Find the causes", "找原因", "Tìm nguyên nhân", "Ищем причины"],
+    "밖에서 · 사진·막힌 정도·주변": ["Outside · photo, blockage, surroundings", "室外 · 照片、堵塞程度、周边", "Ngoài trời · ảnh, mức tắc, xung quanh", "На улице · фото, засор, окрестности"],
+    "교실에서 · 왜 막혔을까?": ["In class · why was it blocked?", "教室里 · 为什么会堵？", "Trong lớp · vì sao bị tắc?", "В классе · почему засорилось?"],
+    "4학년 새싹반": ["Grade 4 Saessak Class", "四年级 新芽班", "Lớp 4 Saessak", "4 класс «Сэссак»"],
+    "4학년 장위초등학교": ["Grade 4, Jangwi Elementary", "长位小学 四年级", "Lớp 4, Tiểu học Jangwi", "4 класс, школа Чанви"],
+    "학교 안": ["Inside school", "校园内", "Trong trường", "В школе"],
+    "저장소 연결 안 됨": ["Storage not connected", "未连接存储", "Chưa kết nối lưu trữ", "Хранилище не подключено"],
+
+    // ---- 첫 화면 ----
+    "📝 아까 하던 조사가 남아 있어요. 이어서 할까요?": ["📝 You have an unfinished survey. Continue it?", "📝 还有没做完的调查。要继续吗？", "📝 Còn một khảo sát đang làm dở. Làm tiếp nhé?", "📝 Осталось незаконченное исследование. Продолжить?"],
+    "이어서 하기": ["Continue", "继续", "Làm tiếp", "Продолжить"],
+    "새로 하기": ["Start over", "重新开始", "Làm mới", "Начать заново"],
+    "출발 전에 약속해요!": ["Promise before you go!", "出发前的约定！", "Hứa trước khi đi nhé!", "Обещаем перед выходом!"],
+    "안전하게 조사해야 진짜 탐험대예요.": ["Real explorers stay safe.", "安全调查才是真正的探险队。", "Nhà thám hiểm thật sự luôn an toàn.", "Настоящие исследователи соблюдают безопасность."],
+    "인도로만 다니고 찻길로 내려가지 않아요. 찻길 쪽 빗물받이는 인도에서 찍어요.": ["Stay on the sidewalk and never step into the road. Photograph roadside drains from the sidewalk.", "只走人行道，不下车道。车道旁的雨水口在人行道上拍。", "Chỉ đi trên vỉa hè, không xuống lòng đường. Cống ở phía đường thì chụp từ vỉa hè.", "Ходим только по тротуару и не выходим на проезжую часть. Ливнёвки у дороги снимаем с тротуара."],
+    "길을 건널 때는 횡단보도에서 초록불에만 건너요.": ["Cross only at crosswalks, on a green light.", "过马路只走人行横道，绿灯才过。", "Chỉ qua đường ở vạch kẻ khi đèn xanh.", "Переходим дорогу только по переходу на зелёный свет."],
+    "선생님이나 가족 어른과 함께 다니고, 함께 간 사람과 떨어지지 않아요.": ["Go with a teacher or a family adult, and stay with your group.", "和老师或家里的大人一起走，不离开同伴。", "Đi cùng thầy cô hoặc người lớn trong gia đình, không tách khỏi người đi cùng.", "Ходим с учителем или взрослым из семьи и не отходим от своих."],
+    "선생님과 함께 다니고, 모둠 친구와 떨어지지 않아요.": ["Go with your teacher and stay with your group.", "和老师一起走，不离开组员。", "Đi cùng thầy cô, không tách khỏi bạn trong nhóm.", "Ходим с учителем и не отходим от своей группы."],
+    "빗물받이 뚜껑이나 쓰레기는 맨손으로 만지지 않아요.": ["Don't touch drain covers or trash with bare hands.", "不用手直接碰雨水口盖子和垃圾。", "Không chạm tay trần vào nắp cống hay rác.", "Не трогаем решётку и мусор голыми руками."],
+    "사람 얼굴, 자동차 번호판, 집 안은 찍지 않아요.": ["Don't photograph faces, license plates, or inside homes.", "不拍人脸、车牌和别人家里。", "Không chụp mặt người, biển số xe hay bên trong nhà.", "Не снимаем лица, номера машин и чужие дома внутри."],
+    "사람 얼굴이나 자동차 번호판은 찍지 않아요.": ["Don't photograph faces or license plates.", "不拍人脸和车牌。", "Không chụp mặt người hay biển số xe.", "Не снимаем лица и номера машин."],
+    "골목에서 나오는 차와 공사장을 조심하고, 공사장 울타리 안에는 들어가지 않아요.": ["Watch for cars coming out of alleys and for construction sites. Never go inside a construction fence.", "注意从小巷开出的车和工地，不进入工地围栏。", "Cẩn thận xe từ trong hẻm ra và công trường. Không vào trong rào công trường.", "Осторожно: машины из переулков и стройки. За ограждение стройки не заходим."],
+    "가게 앞에서는 손님과 지나가는 사람을 막지 않게 비켜서 찍어요.": ["In front of shops, step aside so you don't block customers or people walking by.", "在店门口拍时要让开，不挡顾客和行人。", "Trước cửa hàng, đứng sang một bên để không chắn khách và người đi đường.", "У магазинов отходим в сторону, чтобы не мешать покупателям и прохожим."],
+    "주차장이나 차가 다니는 길에는 들어가지 않아요.": ["Don't go into parking lots or places where cars drive.", "不进停车场和有车通行的路。", "Không vào bãi đỗ xe hay đường có xe chạy.", "Не заходим на парковки и туда, где ездят машины."],
+    "운동장에서 노는 친구들과 날아오는 공을 조심해요.": ["Watch out for kids playing and balls flying on the playground.", "小心操场上玩耍的同学和飞来的球。", "Cẩn thận các bạn đang chơi và bóng bay ở sân trường.", "Осторожно: на площадке играют дети и летают мячи."],
+    "수업 중인 교실 근처에서는 조용히 다녀요.": ["Be quiet near classrooms that are in class.", "经过正在上课的教室要安静。", "Đi nhẹ nhàng gần các lớp đang học.", "Возле классов, где идёт урок, ведём себя тихо."],
+    "오늘의 조사는 누구와 함께해요?": ["Who are you surveying with today?", "今天和谁一起调查？", "Hôm nay khảo sát cùng ai?", "С кем сегодня исследуем?"],
+    "모둠 친구들과 함께해요": ["With my group", "和组员一起", "Cùng các bạn trong nhóm", "С группой"],
+    "가족과 함께해요": ["With my family", "和家人一起", "Cùng gia đình", "С семьёй"],
+    "학교 안을 조사해요": ["Surveying inside school", "调查校园内", "Khảo sát trong trường", "Исследуем школу"],
+    "우리는 몇 모둠이에요?": ["Which group are you?", "我们是第几组？", "Chúng mình là nhóm mấy?", "Какая у нас группа?"],
+    "약속할게요": ["I promise", "我保证", "Mình hứa", "Обещаю"],
+    "먼저 오늘 조사할 곳을 눌러요.": ["First, choose who you're surveying with.", "先选择今天和谁一起调查。", "Hãy chọn trước hôm nay khảo sát cùng ai.", "Сначала выберите, с кем исследуете."],
+    "먼저 우리 모둠을 눌러요.": ["First, tap your group.", "先点一下我们的组。", "Hãy chọn nhóm của mình trước.", "Сначала выберите свою группу."],
+
+    // ---- 사진 ----
+    "빗물받이를 찍어요": ["Take a photo of the drain", "拍下雨水口", "Chụp ảnh cống thoát nước", "Сфотографируйте ливнёвку"],
+    "빗물받이 바로 위에서, 뚜껑이 화면에 꽉 차게 찍어요.": ["Shoot from right above so the cover fills the screen.", "从正上方拍，让盖子占满整个画面。", "Chụp từ ngay phía trên để nắp cống đầy màn hình.", "Снимайте прямо сверху, чтобы решётка заполнила весь экран."],
+    "사진 찍기": ["Take photo", "拍照", "Chụp ảnh", "Сфотографировать"],
+    "사진에 사람 얼굴이나 자동차 번호판이 없어요": ["No faces or license plates in the photo", "照片里没有人脸和车牌", "Ảnh không có mặt người hay biển số xe", "На фото нет лиц и номеров машин"],
+    "사진첩에서 고를래요": ["Choose from album", "从相册选择", "Chọn từ thư viện ảnh", "Выбрать из галереи"],
+    "사진을 준비하고 있어요…": ["Preparing the photo…", "正在准备照片…", "Đang chuẩn bị ảnh…", "Готовим фото…"],
+    "잘 찍었어요! 사람 얼굴이나 번호판이 없는지 보고 아래 칸을 눌러요.": ["Nice shot! Check there are no faces or plates, then tap the box below.", "拍得好！确认没有人脸和车牌后，点下面的方框。", "Chụp đẹp lắm! Kiểm tra không có mặt người hay biển số rồi bấm ô bên dưới.", "Отлично! Проверьте, что нет лиц и номеров, и нажмите на поле ниже."],
+    "좋아요! 다음 ▶을 눌러요.": ["Great! Tap Next ▶.", "好！点“下一步 ▶”。", "Tốt lắm! Bấm Tiếp ▶.", "Отлично! Нажмите «Далее ▶»."],
+    "먼저 📷 사진 찍기를 눌러요.": ["First tap 📷 Take photo.", "先点 📷 拍照。", "Hãy bấm 📷 Chụp ảnh trước.", "Сначала нажмите 📷 «Сфотографировать»."],
+    "사진에 얼굴이나 번호판이 없는지 보고, 아래 칸을 눌러 확인해요.": ["Check for faces or plates, then tap the box below.", "确认没有人脸和车牌，再点下面的方框。", "Kiểm tra không có mặt người hay biển số rồi bấm ô bên dưới.", "Проверьте, что нет лиц и номеров, и нажмите на поле ниже."],
+    "사진 형식을 바꾸는 중이에요… 조금만 기다려요 ⏳": ["Converting the photo… please wait ⏳", "正在转换照片格式…请稍等 ⏳", "Đang đổi định dạng ảnh… đợi chút nhé ⏳", "Меняем формат фото… подождите ⏳"],
+    "사진이 제대로 저장되지 않았어요. 📷 사진 찍기를 한 번 더 눌러요.": ["The photo wasn't saved. Tap 📷 Take photo again.", "照片没有存好。再点一次 📷 拍照。", "Ảnh chưa được lưu. Bấm 📷 Chụp ảnh lần nữa.", "Фото не сохранилось. Нажмите 📷 ещё раз."],
+    "이 사진 형식(HEIC)을 바꾸지 못했어요. 인터넷 연결을 확인하거나, 카메라 설정에서 '고효율 사진'을 끄고 다시 찍어요.": ["Couldn't convert this photo (HEIC). Check the internet, or turn off 'High efficiency' in camera settings and shoot again.", "无法转换这种照片格式（HEIC）。请检查网络，或在相机设置里关闭“高效”格式后重拍。", "Không đổi được ảnh HEIC. Kiểm tra mạng, hoặc tắt 'Hiệu suất cao' trong cài đặt máy ảnh rồi chụp lại.", "Не удалось преобразовать фото (HEIC). Проверьте интернет или выключите «Высокую эффективность» в настройках камеры и снимите снова."],
+    "사진을 열 수 없어요. 📷 사진 찍기로 다시 찍어 볼까요?": ["Can't open the photo. Try 📷 Take photo again?", "打不开照片。用 📷 拍照重拍一次？", "Không mở được ảnh. Thử 📷 Chụp ảnh lại nhé?", "Не удаётся открыть фото. Снимете ещё раз через 📷?"],
+    "찍은 빗물받이 사진": ["Drain photo you took", "拍下的雨水口照片", "Ảnh cống vừa chụp", "Снятая ливнёвка"],
+    "빗물받이 사진": ["Drain photo", "雨水口照片", "Ảnh cống", "Фото ливнёвки"],
+
+    // ---- 위치 ----
+    "여기가 어디예요?": ["Where is it?", "这是哪里？", "Ở đâu vậy?", "Где это?"],
+    "지도에서 빗물받이가 있는 곳을 톡 눌러 📍를 꽂아요. 📍를 끌어서 옮길 수도 있어요.": ["Tap the map where the drain is to drop a 📍. You can drag the 📍 to move it.", "在地图上点雨水口所在的位置插上 📍。也可以拖动 📍。", "Chạm vào chỗ có cống trên bản đồ để cắm 📍. Có thể kéo 📍 để di chuyển.", "Нажмите на карте, где ливнёвка, чтобы поставить 📍. Метку можно перетащить."],
+    "내 위치 찾기": ["Find my location", "找到我的位置", "Tìm vị trí của tôi", "Найти меня"],
+    "위치를 고르는 지도": ["Map for choosing the location", "选择位置的地图", "Bản đồ chọn vị trí", "Карта для выбора места"],
+    "내 위치를 찾았어요! 📍가 빗물받이 자리와 다르면 지도를 눌러 고쳐요.": ["Found you! If the 📍 isn't on the drain, tap the map to fix it.", "找到位置了！如果 📍 不在雨水口上，点地图改一下。", "Đã tìm thấy! Nếu 📍 lệch khỏi cống, chạm bản đồ để sửa.", "Нашли! Если 📍 не на ливнёвке, нажмите на карту, чтобы поправить."],
+    "사진에서 위치를 찾았어요!": ["Got the location from the photo!", "从照片里找到了位置！", "Đã lấy vị trí từ ảnh!", "Место взяли из фото!"],
+    "📍를 꽂았어요!": ["📍 placed!", "已插上 📍！", "Đã cắm 📍!", "📍 поставлена!"],
+    "저장된 자리에 📍가 있어요. 틀렸으면 지도를 눌러 고쳐요.": ["The 📍 is at the saved spot. If it's wrong, tap the map to fix it.", "📍 在保存的位置。不对的话点地图修改。", "📍 đang ở vị trí đã lưu. Nếu sai, chạm bản đồ để sửa.", "📍 на сохранённом месте. Если неверно — нажмите на карту."],
+    "위치를 찾고 있어요… ⏳": ["Finding your location… ⏳", "正在找位置… ⏳", "Đang tìm vị trí… ⏳", "Ищем местоположение… ⏳"],
+    "자동으로 못 찾았어요. 지도에서 빗물받이가 있는 곳을 직접 눌러요. 👆": ["Couldn't find it automatically. Tap the drain's spot on the map. 👆", "没能自动找到。请直接在地图上点雨水口的位置。👆", "Không tự tìm được. Hãy chạm vào chỗ có cống trên bản đồ. 👆", "Не удалось найти автоматически. Нажмите на место ливнёвки на карте. 👆"],
+    "지도에서 빗물받이가 있는 곳을 직접 눌러요.": ["Tap the drain's spot on the map.", "直接在地图上点雨水口的位置。", "Hãy chạm vào chỗ có cống trên bản đồ.", "Нажмите на место ливнёвки на карте."],
+    "지도에서 빗물받이가 있는 곳을 눌러 📍를 꽂아요.": ["Tap the drain's spot on the map to drop a 📍.", "在地图上点雨水口位置插上 📍。", "Chạm vào chỗ có cống trên bản đồ để cắm 📍.", "Нажмите на место ливнёвки, чтобы поставить 📍."],
+    "지도를 불러오지 못했어요. 인터넷 연결을 확인해요.": ["Couldn't load the map. Check the internet.", "地图加载失败。请检查网络。", "Không tải được bản đồ. Kiểm tra kết nối mạng.", "Карта не загрузилась. Проверьте интернет."],
+    "지도를 불러오지 못했어요.": ["Couldn't load the map.", "地图加载失败。", "Không tải được bản đồ.", "Карта не загрузилась."],
+    "어디인지 짧게 적어요 (안 적어도 돼요)": ["Describe the place briefly (optional)", "简单写一下是哪里（可以不写）", "Ghi ngắn gọn đây là đâu (không bắt buộc)", "Коротко опишите место (необязательно)"],
+    "예: ○○마트 앞 버스정류장 옆": ["e.g. next to the bus stop by ○○ Mart", "例：○○超市前公交站旁", "VD: cạnh trạm xe buýt trước siêu thị ○○", "Напр.: у остановки возле магазина ○○"],
+    "예: 본관 현관 앞 화단 옆": ["e.g. by the flower bed at the main entrance", "例：主楼门口花坛旁", "VD: cạnh bồn hoa trước cửa tòa chính", "Напр.: у клумбы перед главным входом"],
+
+    // ---- 막힌 정도 ----
+    "얼마나 막혀 있나요?": ["How blocked is it?", "堵得有多严重？", "Bị tắc nhiều không?", "Насколько засорено?"],
+    "쓰레기나 낙엽·흙이 구멍을 막고 있는 칸을 톡 눌러요. 다시 누르면 지워져요. 막힌 곳이 없으면 그냥 다음을 눌러요.": ["Tap each square where trash, leaves or soil block the holes. Tap again to erase. If nothing is blocked, just tap Next.", "点一下被垃圾、落叶或泥土堵住的格子。再点一次就取消。没有堵住就直接点下一步。", "Chạm vào ô có rác, lá hay đất bít lỗ. Chạm lại để xoá. Nếu không tắc, bấm Tiếp.", "Нажмите на клетки, где мусор, листья или земля закрывают отверстия. Повторное нажатие стирает. Если засора нет — просто «Далее»."],
+    "먼저 사진을 찍어요.": ["Take a photo first.", "先拍照。", "Hãy chụp ảnh trước.", "Сначала сделайте фото."],
+    "원활해요": ["Clear", "畅通", "Thông thoáng", "Чисто"],
+    "일부 막혔어요": ["Partly blocked", "部分堵塞", "Tắc một phần", "Частично засорено"],
+    "많이 막혔어요": ["Badly blocked", "严重堵塞", "Tắc nhiều", "Сильно засорено"],
+
+    // ---- 쓰레기 ----
+    "무엇이 있었나요?": ["What did you see?", "看到了什么？", "Bạn thấy gì?", "Что там было?"],
+    "보이는 것을 모두 눌러요.": ["Tap everything you see.", "看到的都点一下。", "Chạm vào tất cả những gì bạn thấy.", "Отметьте всё, что видите."],
+    "담배꽁초": ["Cigarette butts", "烟头", "Đầu lọc thuốc lá", "Окурки"],
+    "낙엽·나뭇가지": ["Leaves & twigs", "落叶·树枝", "Lá & cành cây", "Листья и ветки"],
+    "비닐·과자봉지": ["Plastic & snack bags", "塑料·零食袋", "Bao ni lông & bim bim", "Пакеты и обёртки"],
+    "컵·캔·병": ["Cups, cans, bottles", "杯子·罐子·瓶子", "Cốc, lon, chai", "Стаканы, банки, бутылки"],
+    "종이·전단지": ["Paper & flyers", "纸·传单", "Giấy & tờ rơi", "Бумага и листовки"],
+    "흙·모래": ["Soil & sand", "泥土·沙子", "Đất & cát", "Земля и песок"],
+    "음식물": ["Food waste", "食物残渣", "Thức ăn thừa", "Остатки еды"],
+    "공사 자재·시멘트 조각": ["Building materials & cement bits", "建材·水泥碎块", "Vật liệu xây dựng & xi măng", "Стройматериалы и куски цемента"],
+    "기타": ["Other", "其他", "Khác", "Другое"],
+    "❓ 기타는 무엇이었나요?": ["❓ What was the 'other' thing?", "❓ “其他”是什么？", "❓ 'Khác' là gì?", "❓ Что было «другое»?"],
+    "예: 마스크": ["e.g. a face mask", "例：口罩", "VD: khẩu trang", "Напр.: маска"],
+    "🚬 담배꽁초를 세어 볼까요?": ["🚬 Shall we count the cigarette butts?", "🚬 数一数有几个烟头？", "🚬 Đếm số đầu lọc nhé?", "🚬 Посчитаем окурки?"],
+    "개": ["", "个", "cái", "шт."],
+    "하나 빼기": ["Minus one", "减一个", "Bớt một", "Минус один"],
+    "하나 더하기": ["Plus one", "加一个", "Thêm một", "Плюс один"],
+    "빗물받이가 고무판이나 비닐로 덮여 있었나요?": ["Was the drain covered with a rubber mat or plastic?", "雨水口有没有被橡胶垫或塑料盖住？", "Cống có bị che bằng tấm cao su hay ni lông không?", "Была ли ливнёвка закрыта резиной или плёнкой?"],
+    "네, 덮여 있었어요": ["Yes, it was covered", "有，被盖住了", "Có, bị che", "Да, была закрыта"],
+    "아니요": ["No", "没有", "Không", "Нет"],
+
+    // ---- 주변 ----
+    "주변은 어떤 곳이에요?": ["What's around it?", "周边是什么地方？", "Xung quanh là nơi thế nào?", "Что вокруг?"],
+    "📷 주변 사진": ["📷 Surroundings photos", "📷 周边照片", "📷 Ảnh xung quanh", "📷 Фото окрестностей"],
+    "빗물받이 주변(가게, 나무, 길 등)을 찍어 두면 교실에서 원인을 생각할 때 도움이 돼요. 여러 장 찍을 수 있고(최대 5장), 안 찍어도 돼요.": ["Photos of what's around the drain (shops, trees, roads…) help when thinking about causes in class. You can take several (up to 5), or none.", "拍下雨水口周边（商店、树木、道路等），回教室想原因时会有帮助。可以拍几张（最多5张），不拍也可以。", "Chụp xung quanh cống (cửa hàng, cây, đường…) sẽ giúp ích khi tìm nguyên nhân ở lớp. Chụp được nhiều ảnh (tối đa 5), không chụp cũng được.", "Фото окрестностей (магазины, деревья, дороги…) помогут в классе искать причины. Можно сделать несколько (до 5) или ни одного."],
+    "주변 찍기": ["Shoot surroundings", "拍周边", "Chụp xung quanh", "Снять окрестности"],
+    "사진첩에서 여러 장 고르기": ["Choose several from album", "从相册选多张", "Chọn nhiều ảnh từ thư viện", "Выбрать несколько из галереи"],
+    "주변 사진에 사람 얼굴이나 자동차 번호판이 없어요": ["No faces or license plates in these photos", "周边照片里没有人脸和车牌", "Ảnh xung quanh không có mặt người hay biển số xe", "На фото окрестностей нет лиц и номеров"],
+    "주변 사진을 준비하고 있어요…": ["Preparing the photos…", "正在准备周边照片…", "Đang chuẩn bị ảnh xung quanh…", "Готовим фото окрестностей…"],
+    "주변 사진을 열 수 없어요. 다시 찍어 볼까요?": ["Can't open the photo. Try again?", "打不开周边照片。再拍一次？", "Không mở được ảnh xung quanh. Chụp lại nhé?", "Не удаётся открыть фото. Снимете ещё раз?"],
+    "주변 사진에 얼굴이나 번호판이 없는지 보고, 확인 칸을 눌러요.": ["Check the surroundings photos for faces or plates, then tap the check box.", "确认周边照片里没有人脸和车牌，然后点确认框。", "Kiểm tra ảnh xung quanh không có mặt người hay biển số rồi bấm ô xác nhận.", "Проверьте фото окрестностей на лица и номера и нажмите на поле подтверждения."],
+    "빗물받이 주변 지도": ["Map around the drain", "雨水口周边地图", "Bản đồ quanh cống", "Карта вокруг ливнёвки"],
+    "📍가 이 빗물받이 자리예요. 주변에 가게, 버스정류장, 큰길, 공원이 있는지 사진과 지도를 함께 살펴봐요.": ["The 📍 is this drain. Look at the photos and map for shops, bus stops, big roads or parks nearby.", "📍 就是这个雨水口。结合照片和地图看看周边有没有商店、公交站、大路、公园。", "📍 là vị trí cống này. Xem ảnh và bản đồ xem quanh đó có cửa hàng, trạm xe buýt, đường lớn hay công viên không.", "📍 — это ливнёвка. Посмотрите на фото и карте, есть ли рядом магазины, остановки, большие дороги или парки."],
+    "📍가 이 빗물받이 자리예요. 주변에 운동장, 화단, 건물 입구가 있는지 사진과 지도를 함께 살펴봐요.": ["The 📍 is this drain. Look at the photos and map for a playground, flower beds or building entrances nearby.", "📍 就是这个雨水口。结合照片和地图看看周边有没有操场、花坛、楼门口。", "📍 là vị trí cống này. Xem ảnh và bản đồ xem quanh đó có sân chơi, bồn hoa hay lối vào toà nhà không.", "📍 — это ливнёвка. Посмотрите на фото и карте, есть ли рядом стадион, клумбы или входы в здания."],
+    "가게·식당 앞": ["In front of shops/restaurants", "商店·餐馆前", "Trước cửa hàng/quán ăn", "У магазинов и кафе"],
+    "주택가 골목": ["Residential alley", "住宅区小巷", "Hẻm khu dân cư", "Жилой переулок"],
+    "큰 찻길 옆": ["Next to a big road", "大马路旁", "Cạnh đường lớn", "У большой дороги"],
+    "버스정류장 근처": ["Near a bus stop", "公交站附近", "Gần trạm xe buýt", "У остановки"],
+    "역 근처": ["Near a station", "车站附近", "Gần nhà ga", "У станции"],
+    "공사장 옆": ["Next to a construction site", "工地旁", "Cạnh công trường", "У стройки"],
+    "공원·나무 옆": ["By a park or trees", "公园·树旁", "Cạnh công viên/cây", "У парка или деревьев"],
+    "학교 앞": ["In front of a school", "学校门前", "Trước cổng trường", "У школы"],
+    "그 밖의 곳": ["Somewhere else", "其他地方", "Nơi khác", "Другое место"],
+    "운동장 옆": ["Next to the playground", "操场旁", "Cạnh sân chơi", "У спортплощадки"],
+    "화단·나무 옆": ["By flower beds or trees", "花坛·树旁", "Cạnh bồn hoa/cây", "У клумбы или деревьев"],
+    "건물 입구 옆": ["By a building entrance", "楼门口旁", "Cạnh lối vào toà nhà", "У входа в здание"],
+    "학생들이 다니는 길": ["Path students use", "学生走的路", "Lối học sinh đi", "Дорожка для учеников"],
+    "주차장·차 다니는 길": ["Parking lot / car lane", "停车场·车道", "Bãi đỗ / đường xe chạy", "Парковка / проезд"],
+    "교문 근처": ["Near the school gate", "校门附近", "Gần cổng trường", "У ворот школы"],
+    "주변이 어떤 곳인지 하나 이상 골라요.": ["Choose at least one thing about the surroundings.", "请至少选择一项周边情况。", "Hãy chọn ít nhất một mục về xung quanh.", "Выберите хотя бы один вариант."],
+    "👀 더 본 것이 있나요? (안 적어도 돼요)": ["👀 Anything else you noticed? (optional)", "👀 还看到了什么？（可以不写）", "👀 Bạn còn thấy gì nữa không? (không bắt buộc)", "👀 Заметили что-то ещё? (необязательно)"],
+    "예: 냄새가 났어요, 물이 고여 있었어요, 바로 옆에 쓰레기통이 없었어요": ["e.g. it smelled, water was pooling, no trash bin nearby", "例：有臭味、有积水、旁边没有垃圾桶", "VD: có mùi hôi, có nước đọng, gần đó không có thùng rác", "Напр.: был запах, стояла вода, рядом нет урны"],
+
+    // ---- 이동 버튼·저장 ----
+    "◀ 이전": ["◀ Back", "◀ 上一步", "◀ Trước", "◀ Назад"],
+    "다음 ▶": ["Next ▶", "下一步 ▶", "Tiếp ▶", "Далее ▶"],
+    "저장하기 💾": ["Save 💾", "保存 💾", "Lưu 💾", "Сохранить 💾"],
+    "고친 내용 저장 💾": ["Save changes 💾", "保存修改 💾", "Lưu thay đổi 💾", "Сохранить изменения 💾"],
+    "저장 중… ⏳": ["Saving… ⏳", "保存中… ⏳", "Đang lưu… ⏳", "Сохраняем… ⏳"],
+    "조사 완료!": ["Survey done!", "调查完成！", "Khảo sát xong!", "Готово!"],
+    "기기에 보관했어요": ["Kept on this device", "已保存在本设备", "Đã giữ trên máy", "Сохранено на устройстве"],
+    "고치기 완료!": ["Changes saved!", "修改完成！", "Đã sửa xong!", "Изменения сохранены!"],
+    "지금은 인터넷이 안 돼요. 기록은 이 기기에 잘 보관했고, 인터넷이 다시 되면 저절로 보내요. 앱을 지우거나 기록을 지우지 마세요.": ["No internet right now. Your record is kept on this device and will be sent automatically when you're back online. Don't delete the app or the record.", "现在没有网络。记录已保存在本设备，联网后会自动上传。请不要删除应用或记录。", "Hiện không có mạng. Bản ghi đã được giữ trên máy và sẽ tự gửi khi có mạng. Đừng xoá ứng dụng hay bản ghi.", "Сейчас нет интернета. Запись сохранена на устройстве и отправится сама, когда появится связь. Не удаляйте приложение и запись."],
+    "📷 다음 빗물받이 찍기": ["📷 Photograph the next drain", "📷 拍下一个雨水口", "📷 Chụp cống tiếp theo", "📷 Следующая ливнёвка"],
+    "지도에서 보기": ["See on the map", "在地图上看", "Xem trên bản đồ", "Посмотреть на карте"],
+    "그만 고치기": ["Stop editing", "不改了", "Thôi sửa", "Отменить правку"],
+    "저장이 안 됐어요. 다시 눌러요.": ["Couldn't save. Tap again.", "没有保存成功。再点一次。", "Chưa lưu được. Bấm lại nhé.", "Не сохранилось. Нажмите ещё раз."],
+    "인터넷이 안 되고 기기 저장 공간도 부족해요. 선생님께 알려 주세요.": ["No internet and not enough storage on this device. Please tell your teacher.", "没有网络，设备空间也不够。请告诉老师。", "Không có mạng và máy hết dung lượng. Hãy báo thầy cô.", "Нет интернета и не хватает памяти. Скажите учителю."],
+    "인터넷이 다시 되면 저절로 보내요.": ["It will be sent automatically when you're back online.", "联网后会自动上传。", "Sẽ tự gửi khi có mạng lại.", "Отправится само, когда появится интернет."],
+    // 저장소(Code.gs)에서 오는 알림
+    "요청 실패": ["Request failed", "请求失败", "Yêu cầu thất bại", "Ошибка запроса"],
+    "기록을 찾을 수 없어요.": ["Couldn't find the record.", "找不到记录。", "Không tìm thấy bản ghi.", "Запись не найдена."],
+    "내가 만든 기록만 고칠 수 있어요.": ["You can only edit records you made.", "只能修改自己做的记录。", "Chỉ sửa được bản ghi của mình.", "Можно менять только свои записи."],
+    "내가 만든 기록만 지울 수 있어요.": ["You can only delete records you made.", "只能删除自己做的记录。", "Chỉ xoá được bản ghi của mình.", "Можно удалять только свои записи."],
+    "이미 원인을 적은 기록이에요. 고치려면 선생님께 부탁해요.": ["Causes were already written for this one. Ask your teacher to change them.", "这条记录已经写过原因了。要修改请找老师。", "Bản ghi này đã có nguyên nhân. Muốn sửa hãy nhờ thầy cô.", "Причины уже записаны. Чтобы изменить, попросите учителя."],
+    "위치가 없어요.": ["No location.", "没有位置。", "Chưa có vị trí.", "Нет местоположения."],
+    "기기 정보가 없어요.": ["No device info.", "没有设备信息。", "Không có thông tin máy.", "Нет данных об устройстве."],
+    "등록되지 않은 반이에요. 선생님께 알려 주세요.": ["This class isn't registered. Please tell your teacher.", "这个班级没有登记。请告诉老师。", "Lớp này chưa được đăng ký. Hãy báo thầy cô.", "Этот класс не зарегистрирован. Скажите учителю."],
+    "저장소 주소(API_URL)가 설정되지 않았어요. 선생님께 알려 주세요.": ["The storage address (API_URL) isn't set. Please tell your teacher.", "没有设置存储地址（API_URL）。请告诉老师。", "Chưa cài địa chỉ lưu trữ (API_URL). Hãy báo thầy cô.", "Не задан адрес хранилища (API_URL). Скажите учителю."],
+
+    // ---- 원인 살펴보기 ----
+    "교실에서 원인을 살펴봐요": ["Let's find the causes in class", "在教室里找原因", "Cùng tìm nguyên nhân ở lớp", "Ищем причины в классе"],
+    "모둠": ["Group", "组", "Nhóm", "Группа"],
+    "보기": ["View", "查看", "Xem", "Показать"],
+    "모든 모둠": ["All groups", "所有组", "Tất cả nhóm", "Все группы"],
+    "아직 원인을 생각하지 않았어요": ["No causes yet", "还没想原因", "Chưa nghĩ nguyên nhân", "Причины ещё не записаны"],
+    "까닭만 적음": ["Only a reason written", "只写了理由", "Chỉ ghi lý do", "Записано только объяснение"],
+    "🎉 모든 빗물받이의 원인을 생각해 봤어요!": ["🎉 You've thought about every drain's causes!", "🎉 所有雨水口的原因都想过了！", "🎉 Đã nghĩ nguyên nhân cho tất cả các cống!", "🎉 Причины для всех ливнёвок продуманы!"],
+    "아직 조사한 빗물받이가 없어요. 📸 조사하기부터 해요.": ["No drains surveyed yet. Start with 📸 Survey.", "还没有调查过雨水口。先去 📸 调查吧。", "Chưa khảo sát cống nào. Hãy bắt đầu từ 📸 Khảo sát.", "Ливнёвок пока нет. Начните с 📸 «Исследование»."],
+    "아직 원인을 적은 빗물받이가 없어요.": ["No causes written yet.", "还没有写过原因的雨水口。", "Chưa có cống nào được ghi nguyên nhân.", "Пока нет записанных причин."],
+    "◀ 목록으로": ["◀ Back to list", "◀ 返回列表", "◀ Về danh sách", "◀ К списку"],
+    "목록으로": ["Back to list", "返回列表", "Về danh sách", "К списку"],
+    "밖에서 본 것": ["What we saw outside", "在外面看到的", "Những gì thấy ở ngoài", "Что мы видели на улице"],
+    "쓰레기 없음": ["No trash", "没有垃圾", "Không có rác", "Мусора нет"],
+    "덮개로 덮여 있었음": ["it was covered", "被盖住了", "bị che lại", "была закрыта"],
+    "장소 설명 없음": ["No place description", "没有地点说明", "Chưa mô tả nơi", "Место не описано"],
+    "이 빗물받이는 막혀 있었나요?": ["Was this drain blocked?", "这个雨水口堵住了吗？", "Cống này có bị tắc không?", "Эта ливнёвка была засорена?"],
+    "막혀 있었어요": ["It was blocked", "堵住了", "Có bị tắc", "Да, засорена"],
+    "막혀 있지 않았어요": ["It wasn't blocked", "没有堵住", "Không bị tắc", "Нет, не засорена"],
+    "왜 이렇게 막혔을까?": ["Why was it blocked?", "为什么会堵住？", "Vì sao lại bị tắc?", "Почему засорилось?"],
+    "왜 막혀 있지 않을까?": ["Why isn't it blocked?", "为什么没有堵住？", "Vì sao không bị tắc?", "Почему не засорилось?"],
+    "나무·화단이 가까워서": ["Trees or flower beds nearby", "附近有树或花坛", "Gần cây hoặc bồn hoa", "Рядом деревья или клумбы"],
+    "사람이 많이 다녀서": ["Many people walk by", "来往的人多", "Nhiều người qua lại", "Много прохожих"],
+    "학생들이 많이 다녀서": ["Many students walk by", "来往的学生多", "Nhiều học sinh qua lại", "Много учеников ходит"],
+    "가게·식당이 가까워서": ["Shops or restaurants nearby", "附近有商店或餐馆", "Gần cửa hàng, quán ăn", "Рядом магазины или кафе"],
+    "담배 피우는 사람이 많아서": ["Many people smoke here", "抽烟的人多", "Nhiều người hút thuốc", "Здесь много курят"],
+    "공사장 흙·먼지가 쓸려 와서": ["Dirt and dust from construction washed in", "工地的泥土和灰尘被冲过来", "Đất, bụi công trường trôi tới", "Нанесло грязь и пыль со стройки"],
+    "운동장 흙·모래가 쓸려 와서": ["Dirt and sand from the playground washed in", "操场的泥沙被冲过来", "Đất cát sân trường trôi tới", "Нанесло песок со спортплощадки"],
+    "쓰레기통이 없어서": ["No trash bins nearby", "没有垃圾桶", "Không có thùng rác", "Нет урн"],
+    "비탈이라 흙·물이 모여서": ["It's on a slope so dirt and water collect", "在斜坡上，泥土和水会汇过来", "Ở dốc nên đất và nước dồn về", "Склон — сюда стекают земля и вода"],
+    "덮개로 덮여 있어서": ["It was covered up", "被盖子盖住了", "Bị che kín", "Была накрыта"],
+    "잘 모르겠어요": ["Not sure", "不太清楚", "Không chắc", "Не знаю"],
+    "다른 생각": ["Another idea", "其他想法", "Ý khác", "Другая мысль"],
+    "누군가 자주 청소해서": ["Someone cleans it often", "有人经常打扫", "Có người hay dọn", "Её часто чистят"],
+    "근처에 쓰레기통이 있어서": ["There's a trash bin nearby", "附近有垃圾桶", "Gần đó có thùng rác", "Рядом есть урна"],
+    "지나다니는 사람이 적어서": ["Few people walk by", "来往的人少", "Ít người qua lại", "Мало прохожих"],
+    "주변에 나무·흙이 적어서": ["Few trees or little soil around", "周边树和泥土少", "Xung quanh ít cây, ít đất", "Вокруг мало деревьев и земли"],
+    "최근 비에 쓸려 내려가서": ["Recent rain washed it clean", "最近的雨把它冲干净了", "Mưa gần đây đã cuốn trôi", "Недавний дождь всё смыл"],
+    "덮개 없이 잘 열려 있어서": ["It's open with nothing covering it", "没有盖东西，很通畅", "Không bị che, thông thoáng", "Ничем не закрыта"],
+    "🔎 그렇게 생각한 까닭은? (내가 본 것)": ["🔎 Why do you think so? (what you saw)", "🔎 为什么这么想？（我看到的）", "🔎 Vì sao bạn nghĩ vậy? (điều bạn thấy)", "🔎 Почему вы так думаете? (что вы видели)"],
+    "예: 빗물받이 바로 옆에 큰 나무가 있고 낙엽이 많이 쌓여 있었어요": ["e.g. there was a big tree right next to it and lots of leaves piled up", "例：雨水口旁边有棵大树，落叶堆了很多", "VD: ngay cạnh cống có cây to và nhiều lá rụng", "Напр.: рядом большое дерево и много опавших листьев"],
+    "예: 빗물받이 주변에 쓰레기가 하나도 없고, 바로 옆에 쓰레기통이 있었어요": ["e.g. there was no trash around and a bin right next to it", "例：雨水口周边一点垃圾都没有，旁边就有垃圾桶", "VD: quanh cống không có rác, ngay cạnh có thùng rác", "Напр.: вокруг ни мусоринки, а рядом урна"],
+    "생각한 원인을 하나 이상 고르거나, 까닭을 적어요.": ["Choose at least one cause, or write your reason.", "至少选一个原因，或写下理由。", "Chọn ít nhất một nguyên nhân hoặc ghi lý do.", "Выберите хотя бы одну причину или напишите объяснение."],
+    "깨끗한 까닭을 하나 이상 고르거나, 본 것을 적어요.": ["Choose at least one reason it's clean, or write what you saw.", "至少选一个干净的理由，或写下看到的。", "Chọn ít nhất một lý do sạch hoặc ghi điều bạn thấy.", "Выберите хотя бы одну причину чистоты или напишите, что видели."],
+    "저장했어요!": ["Saved!", "保存好了！", "Đã lưu!", "Сохранено!"],
+    "다음 빗물받이 살펴보기 ▶": ["Next drain ▶", "看下一个雨水口 ▶", "Cống tiếp theo ▶", "Следующая ливнёвка ▶"],
+    "🟨 색칠한 칸 보기": ["🟨 Show colored squares", "🟨 显示涂色的格子", "🟨 Hiện ô đã tô", "🟨 Показать закрашенные клетки"],
+    "🟨 색칠한 칸 숨기기": ["🟨 Hide colored squares", "🟨 隐藏涂色的格子", "🟨 Ẩn ô đã tô", "🟨 Скрыть закрашенные клетки"],
+
+    // ---- 지도·결과 ----
+    "우리가 찾은 빗물받이": ["Drains we found", "我们找到的雨水口", "Các cống chúng mình tìm thấy", "Найденные ливнёвки"],
+    "조사한 빗물받이 지도": ["Map of surveyed drains", "调查过的雨水口地图", "Bản đồ các cống đã khảo sát", "Карта исследованных ливнёвок"],
+    "누구와": ["With whom", "和谁", "Cùng ai", "С кем"],
+    "상태": ["Status", "状态", "Tình trạng", "Состояние"],
+    "주변": ["Surroundings", "周边", "Xung quanh", "Окрестности"],
+    "쓰레기": ["Trash", "垃圾", "Rác", "Мусор"],
+    "수업과 과제 모두": ["Class & homework", "课堂和作业全部", "Cả trên lớp và bài về nhà", "Урок и домашнее задание"],
+    "예전 연습 기록까지": ["Include old practice records", "包括以前的练习记录", "Gồm cả bản ghi luyện tập cũ", "Включая старые тренировочные"],
+    "수업 시간 (모둠)": ["Class time (group)", "课堂（小组）", "Giờ học (nhóm)", "Урок (группа)"],
+    "가족 과제": ["Family homework", "家庭作业", "Bài tập cùng gia đình", "Задание с семьёй"],
+    "연습": ["Practice", "练习", "Luyện tập", "Тренировка"],
+    "학교 안 모두": ["All inside school", "校园内全部", "Tất cả trong trường", "Всё в школе"],
+    "모든 상태": ["All statuses", "所有状态", "Mọi tình trạng", "Любое состояние"],
+    "모든 곳": ["All places", "所有地方", "Mọi nơi", "Все места"],
+    "모든 쓰레기": ["All trash", "所有垃圾", "Mọi loại rác", "Весь мусор"],
+    "살펴보기 전": ["Not checked yet", "尚未查看", "Chưa xem", "Ещё не проверено"],
+    "🎨 색 숨기기": ["🎨 Hide colors", "🎨 隐藏颜色", "🎨 Ẩn màu", "🎨 Скрыть цвета"],
+    "🎨 색을 숨겼어요. 학습지에 우리 모둠만의 색·기호와 범례를 만들어 봐요!": ["🎨 Colors hidden. Make your group's own colors, symbols and legend on your worksheet!", "🎨 颜色已隐藏。在学习单上设计我们组自己的颜色、符号和图例吧！", "🎨 Đã ẩn màu. Hãy tự tạo màu, ký hiệu và chú giải của nhóm trên phiếu học tập!", "🎨 Цвета скрыты. Придумайте на листе свои цвета, значки и легенду!"],
+    "동그라미를 누르면 사진을 볼 수 있어요. 숫자는 조사한 순서예요.": ["Tap a circle to see the photo. Numbers show the survey order.", "点圆圈可以看照片。数字是调查的顺序。", "Chạm vào vòng tròn để xem ảnh. Số là thứ tự khảo sát.", "Нажмите на кружок, чтобы увидеть фото. Число — порядок исследования."],
+    "🔄 새로 보기": ["🔄 Refresh", "🔄 刷新", "🔄 Làm mới", "🔄 Обновить"],
+    "⬇️ 표로 내려받기(CSV)": ["⬇️ Download table (CSV)", "⬇️ 下载表格（CSV）", "⬇️ Tải bảng (CSV)", "⬇️ Скачать таблицу (CSV)"],
+    "누구와 조사했는지": ["Who you surveyed with", "和谁一起调查", "Khảo sát cùng ai", "С кем исследовали"],
+    "막힌 정도를 기록한 빗물받이가 생기면 결과가 나타나요.": ["Results will appear once drains have a blockage record.", "记录了堵塞程度后，结果就会显示。", "Khi có cống được ghi mức tắc, kết quả sẽ hiện ra.", "Итоги появятся, когда будут записи о засоре."],
+    "이 장소들 주변에는 어떤 공통점이 있을까요? 지도에서 주변을 살펴봐요.": ["What do these places have in common? Look around them on the map.", "这些地方周边有什么共同点？在地图上看看吧。", "Những nơi này có điểm gì chung? Hãy xem xung quanh trên bản đồ.", "Что общего у этих мест? Посмотрите на карте."],
+    "모둠별로 찍은 빗물받이": ["Drains photographed by each group", "各组拍的雨水口", "Số cống mỗi nhóm đã chụp", "Ливнёвки по группам"],
+    "어떤 곳이 많이 막혔을까?": ["Which places were most blocked?", "哪里堵得最多？", "Nơi nào bị tắc nhiều?", "Где засоров больше?"],
+    "막대가 길수록 칸이 많이 색칠됐어요. (괄호는 조사한 곳 수)": ["Longer bars mean more squares colored. (Number of drains in brackets)", "条越长，涂色的格子越多。（括号里是调查的数量）", "Thanh càng dài thì càng nhiều ô được tô. (Trong ngoặc là số cống)", "Чем длиннее полоса, тем больше закрашено. (В скобках — число ливнёвок)"],
+    "우리가 생각한 원인": ["Causes we came up with", "我们想到的原因", "Nguyên nhân chúng mình nghĩ ra", "Наши версии причин"],
+    "이건 우리 '생각'이에요. 지도와 사진이 이 생각을 뒷받침하는지 확인해 봐요.": ["These are our 'ideas'. Check whether the map and photos support them.", "这些是我们的“想法”。看看地图和照片是否能支持它们。", "Đây là 'suy nghĩ' của chúng mình. Hãy kiểm tra xem bản đồ và ảnh có ủng hộ không.", "Это наши «версии». Проверьте, подтверждают ли их карта и фото."],
+    "😀 막혀 있지 않은 빗물받이, 왜 깨끗할까?": ["😀 Clear drains: why are they clean?", "😀 没堵的雨水口为什么干净？", "😀 Cống không tắc: vì sao lại sạch?", "😀 Чистые ливнёвки: почему они чистые?"],
+    "🔍 우리 자료 점검하기": ["🔍 Check our data", "🔍 检查我们的资料", "🔍 Kiểm tra dữ liệu", "🔍 Проверяем данные"],
+    "번호를 눌러 확인하고, 내 모둠 기록이면 ✏️ 고치기나 🗑️ 지우기를 해요.": ["Tap a number to check it. If it's your group's record, use ✏️ Edit or 🗑️ Delete.", "点编号查看，如果是本组的记录，可以 ✏️ 修改或 🗑️ 删除。", "Chạm số để xem. Nếu là bản ghi của nhóm mình thì ✏️ Sửa hoặc 🗑️ Xoá.", "Нажмите на номер. Если запись вашей группы — ✏️ исправьте или 🗑️ удалите."],
+    "✅ 점검할 것이 없어요. 아주 꼼꼼해요!": ["✅ Nothing to fix. Very careful work!", "✅ 没有要检查的。非常细心！", "✅ Không có gì cần sửa. Rất cẩn thận!", "✅ Всё в порядке. Очень аккуратно!"],
+    "조사한 빗물받이 모두 보기": ["All surveyed drains", "查看全部调查过的雨水口", "Xem tất cả cống đã khảo sát", "Все исследованные ливнёвки"],
+    "교실에서 살펴볼 차례예요": ["To check in class", "等着在教室里查看", "Chờ xem ở lớp", "Проверим в классе"],
+    "보내는 중": ["Sending", "上传中", "Đang gửi", "Отправка"],
+    "📍 주변 환경을 안 고른 기록:": ["📍 Records with no surroundings chosen:", "📍 没选周边情况的记录：", "📍 Bản ghi chưa chọn xung quanh:", "📍 Записи без окрестностей:"],
+    "🤔 원인 생각을 안 적은 기록:": ["🤔 Records with no causes:", "🤔 没写原因的记录：", "🤔 Bản ghi chưa có nguyên nhân:", "🤔 Записи без причин:"],
+    "📷 사진이 없는 기록:": ["📷 Records with no photo:", "📷 没有照片的记录：", "📷 Bản ghi không có ảnh:", "📷 Записи без фото:"],
+
+    // ---- 기록 자세히 보기 ----
+    "닫기": ["Close", "关闭", "Đóng", "Закрыть"],
+    "막힌 정도를 아직 기록하지 않았어요": ["Blockage not recorded yet", "还没记录堵塞程度", "Chưa ghi mức tắc", "Засор ещё не записан"],
+    "✏️ 고치기로 채울 수 있어요": ["You can fill it in with ✏️ Edit", "可以用 ✏️ 修改补上", "Có thể bổ sung bằng ✏️ Sửa", "Можно дополнить через ✏️ «Исправить»"],
+    "고무판이나 비닐로 덮여 있었어요": ["It was covered with rubber or plastic", "被橡胶垫或塑料盖住了", "Bị che bằng cao su hoặc ni lông", "Была закрыта резиной или плёнкой"],
+    "모둠 없음": ["No group", "无组", "Không có nhóm", "Без группы"],
+    "생각한 원인:": ["Causes we thought of:", "想到的原因：", "Nguyên nhân đã nghĩ:", "Наши версии:"],
+    "까닭(본 것):": ["Reason (what we saw):", "理由（看到的）：", "Lý do (điều đã thấy):", "Почему (что видели):"],
+    "고침": ["edited", "已修改", "đã sửa", "изменено"],
+    "원인 생각하기": ["Think about causes", "想一想原因", "Nghĩ nguyên nhân", "Подумать о причинах"],
+    "원인 고치기": ["Edit causes", "修改原因", "Sửa nguyên nhân", "Изменить причины"],
+    "고치기": ["Edit", "修改", "Sửa", "Исправить"],
+    "막힌 정도 채우기": ["Fill in blockage", "补上堵塞程度", "Bổ sung mức tắc", "Указать засор"],
+    "지우기": ["Delete", "删除", "Xoá", "Удалить"],
+    "인터넷이 되면 보내져요.": ["It will be sent when online.", "联网后会上传。", "Sẽ gửi khi có mạng.", "Отправится, когда появится интернет."],
+    "이 기록을 만든 기기(모둠)나 선생님만 고칠 수 있어요.": ["Only the device (group) that made this record or a teacher can edit it.", "只有做这条记录的设备（小组）或老师能修改。", "Chỉ máy (nhóm) tạo bản ghi này hoặc thầy cô mới sửa được.", "Изменить запись может только её устройство (группа) или учитель."],
+    "지우지 못했어요. 인터넷을 확인해요.": ["Couldn't delete. Check the internet.", "删除失败。请检查网络。", "Không xoá được. Kiểm tra mạng nhé.", "Не удалось удалить. Проверьте интернет."],
+  };
+
+  // 굵은 글씨가 섞인 문장 (안쪽 HTML 그대로)
+  const H = {
+    "밖에서는 빗물받이를 <b>찍고</b> <b>위치 → 막힌 정도 → 쓰레기 → 주변</b>까지 기록해요. <b>왜 막혔는지</b>는 교실에서 위쪽의 <b>🤔 원인 살펴보기</b>로 함께 생각해요.": [
+      "Outside, <b>take a photo</b> of the drain and record <b>location → blockage → trash → surroundings</b>. <b>Why it was blocked</b> we'll think about together in class with <b>🤔 Find the causes</b> at the top.",
+      "在外面<b>拍下</b>雨水口，记录<b>位置 → 堵塞程度 → 垃圾 → 周边</b>。<b>为什么会堵</b>，回教室用上方的<b>🤔 找原因</b>一起想。",
+      "Ở ngoài, hãy <b>chụp</b> cống và ghi <b>vị trí → mức tắc → rác → xung quanh</b>. <b>Vì sao bị tắc</b> thì về lớp cùng nghĩ bằng nút <b>🤔 Tìm nguyên nhân</b> ở trên.",
+      "На улице <b>фотографируем</b> ливнёвку и записываем <b>место → засор → мусор → окрестности</b>. <b>Почему засорилось</b> — обсудим в классе через <b>🤔 Ищем причины</b> вверху."],
+    "사진 속 빗물받이 주변을 떠올리고, 아래 지도도 살펴본 다음 <b>해당하는 곳을 모두</b> 골라요. 여러 개 골라도 돼요.": [
+      "Think about what's around the drain in your photos, look at the map below, then choose <b>everything that fits</b>. You can pick more than one.",
+      "回想照片里雨水口的周边，也看看下面的地图，然后选出<b>所有符合的</b>。可以多选。",
+      "Nhớ lại xung quanh cống trong ảnh, xem bản đồ bên dưới rồi chọn <b>tất cả những gì đúng</b>. Chọn nhiều cũng được.",
+      "Вспомните, что вокруг ливнёвки на фото, посмотрите карту ниже и выберите <b>всё подходящее</b>. Можно несколько."],
+    "밖에서 조사한 빗물받이를 하나씩 골라, 사진과 기록을 보며 <b>왜 막혔는지</b> 함께 생각해요.": [
+      "Pick drains you surveyed one by one and, looking at the photos and records, think together about <b>why they were blocked</b>.",
+      "逐个选择在外面调查过的雨水口，看着照片和记录，一起想想<b>为什么会堵</b>。",
+      "Chọn từng cống đã khảo sát, xem ảnh và bản ghi rồi cùng nghĩ <b>vì sao bị tắc</b>.",
+      "Выбирайте ливнёвки по одной и, глядя на фото и записи, вместе думайте, <b>почему они засорились</b>."],
+    "막힌 원인은 <b>한 가지가 아닐 수도</b> 있어요. 내 생각과 맞는 것을 <b>모두</b> 골라요.": [
+      "There may be <b>more than one cause</b>. Choose <b>all</b> that match your idea.",
+      "堵塞的原因<b>可能不止一个</b>。选出<b>所有</b>符合你想法的。",
+      "Nguyên nhân tắc <b>có thể không chỉ một</b>. Hãy chọn <b>tất cả</b> những gì đúng với suy nghĩ của bạn.",
+      "Причин засора <b>может быть несколько</b>. Выберите <b>все</b>, что подходят."],
+    "깨끗한 까닭도 <b>여러 가지</b>일 수 있어요. 내 생각과 맞는 것을 <b>모두</b> 골라요.": [
+      "It can be clean for <b>several reasons</b>. Choose <b>all</b> that match your idea.",
+      "干净的理由也<b>可能有好几个</b>。选出<b>所有</b>符合你想法的。",
+      "Lý do sạch cũng <b>có thể có nhiều</b>. Hãy chọn <b>tất cả</b> những gì đúng với suy nghĩ của bạn.",
+      "Чистой она может быть <b>по разным причинам</b>. Выберите <b>все</b>, что подходят."],
+    "💡 <b>본 것</b>(사실)과 <b>내 생각</b>(추측)은 달라요. 아래 칸에는 그렇게 생각한 까닭이 되는 <b>본 것</b>을 적어요.": [
+      "💡 <b>What you saw</b> (fact) and <b>what you think</b> (guess) are different. Below, write <b>what you saw</b> that makes you think so.",
+      "💡 <b>看到的</b>（事实）和<b>我的想法</b>（推测）不一样。在下面写下让你这么想的<b>看到的东西</b>。",
+      "💡 <b>Điều đã thấy</b> (sự thật) khác với <b>suy nghĩ của mình</b> (đoán). Ô bên dưới hãy ghi <b>điều đã thấy</b> làm bạn nghĩ vậy.",
+      "💡 <b>Что видели</b> (факт) и <b>что думаете</b> (догадка) — разные вещи. Ниже напишите, <b>что вы видели</b>."],
+    "아직 조사한 빗물받이가 없어요.<br>📸 조사하기에서 첫 번째 빗물받이를 찾아봐요!": [
+      "No drains surveyed yet.<br>Find your first drain in 📸 Survey!",
+      "还没有调查过雨水口。<br>去 📸 调查找第一个雨水口吧！",
+      "Chưa khảo sát cống nào.<br>Hãy tìm cống đầu tiên ở 📸 Khảo sát!",
+      "Ливнёвок пока нет.<br>Найдите первую в 📸 «Исследование»!"],
+  };
+
+  // 숫자가 들어간 문장: [정규식, (m, t) => [en, zh, vi, ru]]  (t = 안쪽 글을 번역)
+  const grp = n => [`Group ${n}`, `第${n}组`, `Nhóm ${n}`, `Группа ${n}`];
+  const P = [
+    [/^(\d+)모둠$/, m => grp(m[1])],
+    [/^(\d+)번$/, m => [`No. ${m[1]}`, `${m[1]}号`, `Số ${m[1]}`, `№ ${m[1]}`]],
+    [/^(\d+)번 빗물받이$/, m => [`Drain No. ${m[1]}`, `${m[1]}号雨水口`, `Cống số ${m[1]}`, `Ливнёвка № ${m[1]}`]],
+    [/^(\d+)번 칸$/, m => [`Square ${m[1]}`, `第${m[1]}格`, `Ô ${m[1]}`, `Клетка ${m[1]}`]],
+    [/^(\d+)곳$/, m => [`${m[1]}`, `${m[1]}处`, `${m[1]}`, `${m[1]}`]],
+    [/^(\d+)곳 조사함$/, m => [`${m[1]} surveyed`, `已调查${m[1]}处`, `Đã khảo sát ${m[1]}`, `Исследовано: ${m[1]}`]],
+    [/^📦 보낼 기록 (\d+)개$/, m => [`📦 ${m[1]} to send`, `📦 待上传${m[1]}条`, `📦 ${m[1]} chờ gửi`, `📦 к отправке: ${m[1]}`]],
+    [/^(\d+)칸 중 (\d+)칸 \((\d+)%\)$/, m => [`${m[2]} of ${m[1]} squares (${m[3]}%)`, `${m[1]}格中${m[2]}格（${m[3]}%）`, `${m[2]}/${m[1]} ô (${m[3]}%)`, `${m[2]} из ${m[1]} клеток (${m[3]}%)`]],
+    [/^\((\d+)칸 중 (\d+)칸, (\d+)%\)$/, m => [`(${m[2]} of ${m[1]} squares, ${m[3]}%)`, `（${m[1]}格中${m[2]}格，${m[3]}%）`, `(${m[2]}/${m[1]} ô, ${m[3]}%)`, `(${m[2]} из ${m[1]} клеток, ${m[3]}%)`]],
+    [/^✔ (\d+)곳 골랐어요$/, m => [`✔ ${m[1]} chosen`, `✔ 选了${m[1]}项`, `✔ Đã chọn ${m[1]}`, `✔ Выбрано: ${m[1]}`]],
+    [/^✔ 원인 (\d+)가지를 골랐어요$/, m => [`✔ ${m[1]} cause(s) chosen`, `✔ 选了${m[1]}个原因`, `✔ Đã chọn ${m[1]} nguyên nhân`, `✔ Причин выбрано: ${m[1]}`]],
+    [/^✔ 까닭 (\d+)가지를 골랐어요$/, m => [`✔ ${m[1]} reason(s) chosen`, `✔ 选了${m[1]}个理由`, `✔ Đã chọn ${m[1]} lý do`, `✔ Причин выбрано: ${m[1]}`]],
+    [/^꽁초 (\d+)개$/, m => [`${m[1]} butts`, `烟头${m[1]}个`, `${m[1]} đầu lọc`, `окурков: ${m[1]}`]],
+    [/^교실에서 · (\d+)곳 생각할 차례$/, m => [`In class · ${m[1]} to think about`, `教室里 · 还有${m[1]}处要想`, `Trong lớp · còn ${m[1]} cống`, `В классе · осталось: ${m[1]}`]],
+    [/^🤔 생각할 차례 (\d+)$/, m => [`🤔 To do ${m[1]}`, `🤔 待思考 ${m[1]}`, `🤔 Cần nghĩ ${m[1]}`, `🤔 Осталось ${m[1]}`]],
+    [/^✅ 다 생각한 것 (\d+)$/, m => [`✅ Done ${m[1]}`, `✅ 已完成 ${m[1]}`, `✅ Đã xong ${m[1]}`, `✅ Готово ${m[1]}`]],
+    [/^(\d+)월 (\d+)일$/, m => [`${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m[1] - 1]} ${m[2]}`, `${m[1]}月${m[2]}日`, `${m[2]}/${m[1]}`, `${m[2]}.${String(m[1]).padStart(2, "0")}`]],
+    [/^지금 (\d+)곳이 보여요\.$/, m => [`Showing ${m[1]} now.`, `现在显示${m[1]}处。`, `Đang hiện ${m[1]} cống.`, `Сейчас показано: ${m[1]}.`]],
+    [/^\(색칠한 칸 (\d+)% 미만 \/ (\d+)% 미만 \/ 그 이상\)$/, m => [`(colored: under ${m[1]}% / under ${m[2]}% / more)`, `（涂色：不到${m[1]}% / 不到${m[2]}% / 以上）`, `(tô: dưới ${m[1]}% / dưới ${m[2]}% / trở lên)`, `(закрашено: до ${m[1]}% / до ${m[2]}% / больше)`]],
+    [/^🔥 가장 많이 막힌 곳 TOP (\d+)$/, m => [`🔥 Top ${m[1]} most blocked`, `🔥 堵得最严重的前${m[1]}名`, `🔥 Top ${m[1]} cống tắc nhiều nhất`, `🔥 Топ-${m[1]} самых засорённых`]],
+    [/^가장 많이 나온 쓰레기는 (.+)!$/, (m, t) => [`Most common trash: ${t(m[1])}!`, `最常见的垃圾是 ${t(m[1])}！`, `Rác gặp nhiều nhất: ${t(m[1])}!`, `Чаще всего: ${t(m[1])}!`]],
+    [/^우리 반이 빗물받이 (\d+)곳을 조사했어요\. 그중 (\d+)곳은 일부 또는 많이 막혀 있었어요\.$/, m => [`Our class surveyed ${m[1]} drains. ${m[2]} of them were partly or badly blocked.`, `我们班调查了${m[1]}个雨水口，其中${m[2]}个部分或严重堵塞。`, `Lớp mình đã khảo sát ${m[1]} cống. Trong đó ${m[2]} cống bị tắc một phần hoặc tắc nhiều.`, `Наш класс исследовал ливнёвок: ${m[1]}. Из них засорены частично или сильно: ${m[2]}.`]],
+    [/^우리 반이 빗물받이 (\d+)곳을 조사했어요\. 아직 막힌 곳은 없었어요!$/, m => [`Our class surveyed ${m[1]} drains. None were blocked yet!`, `我们班调查了${m[1]}个雨水口，还没有堵住的！`, `Lớp mình đã khảo sát ${m[1]} cống. Chưa có cống nào bị tắc!`, `Наш класс исследовал ливнёвок: ${m[1]}. Засоров пока нет!`]],
+    [/^막히지 않았다고 생각한 (\d+)곳에서 우리가 생각한 까닭이에요\. 막힌 곳과 무엇이 다른지 비교해 봐요\.$/, m => [`Our reasons for the ${m[1]} drain(s) we think were clear. Compare them with the blocked ones.`, `这是我们认为没堵的${m[1]}处想到的理由。和堵住的地方比较一下有什么不同。`, `Đây là lý do cho ${m[1]} cống không tắc. So sánh xem khác gì với cống bị tắc.`, `Наши объяснения для чистых ливнёвок (${m[1]}). Сравните их с засорёнными.`]],
+    [/^🔁 같은 빗물받이일 수 있어요\((\d+)m 안\):$/, m => [`🔁 Might be the same drain (within ${m[1]} m):`, `🔁 可能是同一个雨水口（${m[1]}米内）：`, `🔁 Có thể là cùng một cống (trong ${m[1]} m):`, `🔁 Возможно, одна и та же ливнёвка (в пределах ${m[1]} м):`]],
+    [/^이 빗물받이는 '(.+)'로 기록했어요\. (\S+) (.+?)은 (가족과 함께|학교 안에서|수업 시간에) 지금까지 (\d+)곳을 조사했어요!$/, (m, t) => {
+      const w = { "가족과 함께": ["with family", "和家人一起", "cùng gia đình", "с семьёй"], "학교 안에서": ["inside school", "在校园里", "trong trường", "в школе"], "수업 시간에": ["in class", "在课堂上", "trong giờ học", "на уроках"] }[m[4]];
+      const g = t(m[3]);
+      return [`Recorded as '${t(m[1])}'. ${m[2]} ${g} has surveyed ${m[5]} drain(s) ${w[0]} so far!`, `已记录为“${t(m[1])}”。${m[2]} ${g}${w[1]}已经调查了${m[5]}处！`, `Đã ghi là '${t(m[1])}'. ${m[2]} ${g} đã khảo sát ${m[5]} cống ${w[2]}!`, `Записано как «${t(m[1])}». ${m[2]} ${g}: уже ${m[5]} ${w[3]}!`];
+    }],
+    [/^(\d+)번 기록을 고쳤어요\.$/, m => [`Record No. ${m[1]} updated.`, `已修改${m[1]}号记录。`, `Đã sửa bản ghi số ${m[1]}.`, `Запись № ${m[1]} изменена.`]],
+    [/^(\d+)번 기록을 고치는 중이에요$/, m => [`Editing record No. ${m[1]}`, `正在修改${m[1]}号记录`, `Đang sửa bản ghi số ${m[1]}`, `Редактируем запись № ${m[1]}`]],
+    [/^(\d+)번 기록을 지울까요\?$/, m => [`Delete record No. ${m[1]}?`, `要删除${m[1]}号记录吗？`, `Xoá bản ghi số ${m[1]}?`, `Удалить запись № ${m[1]}?`]],
+    [/^(\d+)번 빗물받이의 (원인|막히지 않은 까닭)을 (?:(\d+)가지 )?적었어요\.( 다음 빗물받이도 생각해 볼까요\?| 모든 빗물받이의 원인을 생각해 봤어요! 🎉)?$/, m => {
+      const c = m[2] === "원인", n = m[3] || "", next = m[4] ? (m[4].indexOf("다음") >= 0 ? 0 : 1) : -1;
+      const tail = [[" Shall we do the next drain?", " You've thought about every drain! 🎉"], [" 下一个也来想一想？", " 所有雨水口的原因都想过了！🎉"], [" Nghĩ tiếp cống sau nhé?", " Đã nghĩ xong tất cả các cống! 🎉"], [" Возьмём следующую?", " Все ливнёвки продуманы! 🎉"]];
+      const tl = i => next < 0 ? "" : tail[i][next];
+      return [`Wrote ${n ? n + " " : ""}${c ? "cause(s)" : "reason(s) it's clear"} for drain No. ${m[1]}.` + tl(0),
+        `已为${m[1]}号雨水口写下${n ? n + "个" : ""}${c ? "原因" : "没堵的理由"}。` + tl(1),
+        `Đã ghi ${n ? n + " " : ""}${c ? "nguyên nhân" : "lý do không tắc"} cho cống số ${m[1]}.` + tl(2),
+        `Для ливнёвки № ${m[1]} записано ${c ? "причин" : "объяснений чистоты"}${n ? ": " + n : ""}.` + tl(3)];
+    }],
+    [/^주변 사진 (\d+)장! 얼굴·번호판이 없는지 보고 아래 칸을 눌러요\.$/, m => [`${m[1]} surroundings photo(s)! Check for faces or plates, then tap the box below.`, `周边照片${m[1]}张！确认没有人脸和车牌后点下面的方框。`, `${m[1]} ảnh xung quanh! Kiểm tra không có mặt người hay biển số rồi bấm ô bên dưới.`, `Фото окрестностей: ${m[1]}! Проверьте на лица и номера и нажмите на поле ниже.`]],
+    [/^주변 사진은 (\d+)장까지 올릴 수 있어요\.$/, m => [`You can add up to ${m[1]} surroundings photos.`, `周边照片最多可以上传${m[1]}张。`, `Được đăng tối đa ${m[1]} ảnh xung quanh.`, `Можно добавить до ${m[1]} фото окрестностей.`]],
+    [/^📷 주변 사진 (\d+)장$/, m => [`📷 ${m[1]} surroundings photo(s)`, `📷 周边照片${m[1]}张`, `📷 ${m[1]} ảnh xung quanh`, `📷 Фото окрестностей: ${m[1]}`]],
+    [/^주변 사진 (\d+)$/, m => [`Surroundings photo ${m[1]}`, `周边照片${m[1]}`, `Ảnh xung quanh ${m[1]}`, `Фото окрестностей ${m[1]}`]],
+    [/^주변 사진 (\d+) 지우기$/, m => [`Delete surroundings photo ${m[1]}`, `删除周边照片${m[1]}`, `Xoá ảnh xung quanh ${m[1]}`, `Удалить фото ${m[1]}`]],
+    // 맨 마지막: "3번 …" 처럼 번호 뒤에 다른 말이 오는 경우
+    [/^(\d+)번 (.+)$/, (m, t) => [`No. ${m[1]} ${t(m[2])}`, `${m[1]}号 ${t(m[2])}`, `Số ${m[1]} ${t(m[2])}`, `№ ${m[1]} ${t(m[2])}`]],
+  ];
+  // 숫자가 들어간 굵은 글씨 문장
+  const HP = [
+    [/^📝 막힌 정도를 아직 기록하지 않은 사진이 <b>(\d+)장<\/b> 있어요\. 아래 결과는 기록한 (\d+)곳으로만 계산했어요\. \(사진을 눌러 ✏️ 고치기로 채울 수 있어요\)$/, m => [
+      `📝 <b>${m[1]} photo(s)</b> have no blockage record yet. The results below use only the ${m[2]} recorded drain(s). (Tap a photo and use ✏️ Edit to fill it in)`,
+      `📝 还有<b>${m[1]}张</b>照片没记录堵塞程度。下面的结果只按已记录的${m[2]}处计算。（点照片用 ✏️ 修改补上）`,
+      `📝 Còn <b>${m[1]} ảnh</b> chưa ghi mức tắc. Kết quả dưới đây chỉ tính ${m[2]} cống đã ghi. (Chạm ảnh rồi ✏️ Sửa để bổ sung)`,
+      `📝 Без записи о засоре: <b>${m[1]} фото</b>. Итоги ниже посчитаны только по ${m[2]}. (Нажмите на фото и ✏️ «Исправить», чтобы дополнить)`]],
+    [/^⚠️ 바로 옆\((\d+)m\)에 <b>(\d+)번<\/b> 빗물받이가 이미 있어요\. 같은 빗물받이라면 새로 저장하지 말고 지도에서 \d+번을 눌러 고쳐요\.$/, m => [
+      `⚠️ Drain <b>No. ${m[2]}</b> is already right nearby (${m[1]} m). If it's the same drain, don't save a new one—tap No. ${m[2]} on the map and edit it.`,
+      `⚠️ 旁边（${m[1]}米）已经有<b>${m[2]}号</b>雨水口了。如果是同一个，不要新保存，在地图上点${m[2]}号去修改。`,
+      `⚠️ Ngay gần đây (${m[1]} m) đã có cống <b>số ${m[2]}</b>. Nếu là cùng một cống, đừng lưu mới mà chạm số ${m[2]} trên bản đồ để sửa.`,
+      `⚠️ Совсем рядом (${m[1]} м) уже есть ливнёвка <b>№ ${m[2]}</b>. Если это она же, не сохраняйте новую — нажмите № ${m[2]} на карте и исправьте.`]],
+  ];
+
+  /* ---------- 번역 엔진 ---------- */
+  const HANGUL = /[가-힣]/;
+  let li = 0; // 0 = 한국어
+  try { const q = new URLSearchParams(location.search).get("lang"); const s = q || localStorage.getItem("drain-lang"); const i = LANGS.findIndex(l => l[0] === s); if (i > 0) li = i; } catch {}
+  const pick = arr => arr ? arr[li - 1] : null;
+  function full(core) {
+    if (D[core]) return pick(D[core]);
+    for (const [re, fn] of P) { const m = core.match(re); if (m) return pick(fn(m, t)); }
+    return null;
+  }
+  function peel(seg) {
+    const m = seg.match(/^([^\p{L}\p{N}]*)([\s\S]*?)([^\p{L}\p{N}]*)$/u);
+    if (!m || !m[2]) return null;
+    let r = full(m[2]);
+    if (r != null) return m[1] + r + m[3];
+    // 끝의 문장부호를 붙인 채로 한 번 더 (예: "…어요.")
+    if (m[3] && (r = full(m[2] + m[3].trimEnd())) != null) return m[1] + r + m[3].slice(m[3].trimEnd().length);
+    return null;
+  }
+  // "가 · 나, 다"처럼 이어진 글을 나눠서 아는 부분만 번역
+  function pieces(str, sep, deeper) {
+    const parts = str.split(sep);
+    if (parts.length < 2) return null;
+    let hit = false;
+    const out = parts.map((p, i) => {
+      if (i % 2 || !HANGUL.test(p)) return p;
+      let x = full(p) ?? peel(p);
+      if (x == null && deeper) x = deeper(p);
+      if (x != null) { hit = true; return x; }
+      return p;
+    });
+    return hit ? out.join("") : null;
+  }
+  function t(str) { // 번역 못 하면 원래 글 그대로
+    if (!str || !HANGUL.test(str) || li === 0) return str;
+    const lead = str.match(/^\s*/)[0], trail = str.match(/\s*$/)[0], core = str.trim();
+    let r = full(core);
+    if (r == null) r = peel(core);
+    if (r == null) r = pieces(core, /( · |, )/, p => pieces(p, /( \()/, null));
+    if (r == null) r = pieces(core, /( \()/, null);
+    return r == null ? str : lead + r + trail;
+  }
+  function th(html) {
+    const k = html.replace(/\s+/g, " ").trim();
+    if (H[k]) return pick(H[k]);
+    for (const [re, fn] of HP) { const m = k.match(re); if (m) return pick(fn(m)); }
+    return null;
+  }
+
+  /* ---------- 화면에 적용 ---------- */
+  const texts = new WeakMap(), rich = new WeakMap(), attrs = new WeakMap();
+  const ATTRS = ["placeholder", "aria-label", "title", "alt"];
+  const RICH_TAGS = /^(P|SPAN|DIV|LI|H2|H3|LABEL)$/;
+  const skip = el => !el || el.closest("script,style,textarea,[data-noi18n]");
+  let busy = false;
+  function doText(n) {
+    const p = n.parentElement; if (skip(p)) return;
+    for (let a = p; a; a = a.parentElement) { const e = rich.get(a); if (e && a.innerHTML === e.shown) return; }
+    const e = texts.get(n);
+    const orig = e && n.data === e.shown ? e.orig : n.data;
+    if (!HANGUL.test(orig)) { texts.delete(n); return; }
+    const out = t(orig);
+    texts.set(n, { orig, shown: out });
+    if (n.data !== out) n.data = out;
+  }
+  function doRich(el) {
+    if (!RICH_TAGS.test(el.tagName) || !el.firstElementChild) return false;
+    for (const c of el.children) if (c.tagName !== "B" && c.tagName !== "BR") return false;
+    const e = rich.get(el);
+    const orig = e && el.innerHTML === e.shown ? e.orig : el.innerHTML;
+    if (!HANGUL.test(orig)) return false;
+    if (li === 0) { if (e) { rich.delete(el); if (el.innerHTML !== orig) el.innerHTML = orig; return true; } return false; }
+    const out = th(orig);
+    if (out == null) { rich.delete(el); return false; }
+    rich.set(el, { orig, shown: out });
+    if (el.innerHTML !== out) el.innerHTML = out;
+    rich.set(el, { orig, shown: el.innerHTML });
+    return true;
+  }
+  function doAttrs(el) {
+    if (skip(el)) return;
+    let m = attrs.get(el);
+    for (const a of ATTRS) {
+      const v = el.getAttribute(a); if (v == null) continue;
+      const e = m && m[a];
+      const orig = e && v === e.shown ? e.orig : v;
+      if (!HANGUL.test(orig)) continue;
+      const out = t(orig);
+      if (!m) { m = {}; attrs.set(el, m); }
+      m[a] = { orig, shown: out };
+      if (v !== out) el.setAttribute(a, out);
+    }
+  }
+  function walk(root) {
+    if (root.nodeType === 3) return doText(root);
+    if (root.nodeType !== 1 || skip(root)) return;
+    doAttrs(root);
+    if (doRich(root)) return;
+    for (const c of Array.from(root.childNodes)) walk(c);
+  }
+  function applyAll() { busy = true; try { walk(document.body); } finally { busy = false; } document.documentElement.lang = LANGS[li][0]; }
+  const mo = new MutationObserver(list => {
+    if (busy) return;
+    busy = true;
+    try {
+      for (const r of list) {
+        if (r.type === "characterData") doText(r.target);
+        else if (r.type === "attributes") doAttrs(r.target);
+        else { const tgt = r.target; if (tgt.nodeType === 1 && RICH_TAGS.test(tgt.tagName) && doRich(tgt)) continue; r.addedNodes.forEach(walk); }
+      }
+    } finally { busy = false; }
+  });
+  // 알림창(alert·confirm)도 번역
+  const _alert = window.alert.bind(window), _confirm = window.confirm.bind(window);
+  window.alert = m => _alert(t(String(m)));
+  window.confirm = m => _confirm(t(String(m)));
+
+  /* ---------- 언어 고르기 ---------- */
+  function setLang(i) {
+    li = i;
+    try { localStorage.setItem("drain-lang", LANGS[i][0]); } catch {}
+    applyAll();
+  }
+  function mountPicker() {
+    const brand = document.querySelector(".brand");
+    if (!brand || document.getElementById("langSel")) return;
+    const sel = document.createElement("select");
+    sel.id = "langSel"; sel.className = "langsel"; sel.setAttribute("data-noi18n", "");
+    sel.setAttribute("aria-label", "Language · 언어 · 语言 · Ngôn ngữ · Язык");
+    sel.innerHTML = LANGS.map(([c, n], i) => `<option value="${i}"${i === li ? " selected" : ""}>🌐 ${n}</option>`).join("");
+    sel.onchange = () => setLang(+sel.value);
+    brand.appendChild(sel);
+  }
+  function start() {
+    mountPicker();
+    applyAll();
+    mo.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+  }
+  if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+  window.drainI18n = { t, setLang, langs: LANGS };
+})();
+
+</script>
 <script>
 (() => {
   "use strict";
@@ -518,6 +1098,10 @@ details.changes summary{cursor:pointer;font-weight:700}
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const qs = new URLSearchParams(location.search);
   const CLS = CLASS_ID; // 반을 4학년 새싹반으로 고정
+  // 같은 저장소를 '동네 조사(town)'와 '학교 안 조사(school)' 두 앱이 함께 써요. 기록은 조사 장소(phase)로 나눠 보여요.
+  const APP_VERSION = "town";
+  const VERSION_NAME = APP_VERSION === "school" ? "학교 안 조사" : "북가좌동 조사";
+  const inVersion = ph => APP_VERSION === "school" ? ph === "school" : ph !== "school";
   const GROUP_EMOJI = ["🐬","🦊","🐢","🦁","🐼","🐸","🦉","🐝"];
   const nGroups = Math.max(1, Math.min(8, parseInt(qs.get("groups"), 10) || GROUP_COUNT));
   const GROUPS = GROUP_EMOJI.slice(0, nGroups).map((e, i) => [(i + 1) + "모둠", e]);
@@ -583,7 +1167,7 @@ details.changes summary{cursor:pointer;font-weight:700}
     if (!hasGAS) { const e = new Error("저장소 주소(API_URL)가 설정되지 않았어요. 선생님께 알려 주세요."); e.server = true; throw e; }
     let res;
     const opt = { credentials: "omit", redirect: "follow" };
-    if (action === "list" || action === "photo") res = await fetch(API_URL.trim() + "?" + new URLSearchParams({ action, cls: CLS, owner, ...(extra.id ? { id: extra.id } : {}) }), opt);
+    if (action === "list" || action === "photo") res = await fetch(API_URL.trim() + "?" + new URLSearchParams({ action, cls: CLS, owner, ...(extra.id ? { id: extra.id } : {}), ...(extra.idx !== undefined ? { idx: String(extra.idx) } : {}) }), opt);
     else res = await fetch(API_URL.trim(), { ...opt, method: "POST", body: JSON.stringify(body) }); // text/plain → 추가 확인 요청 없음
     const j = await res.json();
     if (!j.ok) { const e = new Error(j.error || "요청 실패"); e.server = true; throw e; }
@@ -597,7 +1181,7 @@ details.changes summary{cursor:pointer;font-weight:700}
   if (team && !GROUPS.some(g => g[0] === team)) team = "";
   const okPhase = k => PHASES.some(p => p[0] === k) ? k : "near";
   let phase = okPhase(store.get("drain-phase"));
-  const newDraft = () => ({ photo:null, thumb:null, photoChanged:false, privacyOk:false, cells:new Set(), types:new Set(), butts:0, buttsTouched:false, lid:null, lat:null, lng:null, src:"", envs:new Set(), reasons:new Set() });
+  const newDraft = () => ({ photo:null, thumb:null, photoChanged:false, privacyOk:false, extras:[], extrasChanged:false, extrasOk:false, cells:new Set(), types:new Set(), butts:0, buttsTouched:false, lid:null, lat:null, lng:null, src:"", envs:new Set(), reasons:new Set() });
   let draft = newDraft();
   const LAST_STEP = 5, DONE = 6;
 
@@ -662,6 +1246,7 @@ details.changes summary{cursor:pointer;font-weight:700}
   };
   $("#prevBtn").onclick = () => goStep(Math.max(1, state.step - 1));
   $("#nextBtn").onclick = () => {
+    if (state.step === 5 && draft.extras.length && !draft.extrasOk) return nudge($("#xSay"), "주변 사진에 얼굴이나 번호판이 없는지 보고, 확인 칸을 눌러요.");
     if (state.step === 5 && !draft.envs.size) return nudge($("#envSay"), "주변이 어떤 곳인지 하나 이상 골라요.");
     if (state.step === 1 && !draft.photo) return nudge($("#photoSay"), "먼저 📷 사진 찍기를 눌러요.");
     if (state.step === 1 && !draft.privacyOk) return nudge($("#photoSay"), "사진에 얼굴이나 번호판이 없는지 보고, 아래 칸을 눌러 확인해요.");
@@ -721,6 +1306,48 @@ details.changes summary{cursor:pointer;font-weight:700}
     $("#privacyCheck").setAttribute("aria-pressed", String(draft.privacyOk));
   }
   $("#privacyCheck").onclick = () => { draft.privacyOk = !draft.privacyOk; renderPrivacy(); if (draft.privacyOk) { $("#photoSay").className = "say"; $("#photoSay").textContent = "좋아요! 다음 ▶을 눌러요."; } };
+  /* ----- 📷 주변 사진 여러 장 ----- */
+  const MAX_EXTRAS = 5;
+  function renderExtras() {
+    $("#xShots").innerHTML = draft.extras.map((x, i) => `<div class="xshot"><img src="${x}" alt="주변 사진 ${i + 1}"><button type="button" data-x="${i}" aria-label="주변 사진 ${i + 1} 지우기">✕</button></div>`).join("");
+    $("#xOk").classList.toggle("hide", !draft.extras.length);
+    $("#xOk").setAttribute("aria-pressed", String(draft.extrasOk));
+  }
+  $("#xShots").onclick = e => { const b = e.target.closest("[data-x]"); if (!b) return; draft.extras.splice(+b.dataset.x, 1); draft.extrasChanged = true; renderExtras(); };
+  $("#xOk").onclick = () => { draft.extrasOk = !draft.extrasOk; renderExtras(); if (draft.extrasOk) $("#xSay").textContent = ""; };
+  $("#xAlbum").onclick = () => $("#xFile").click();
+  async function addExtras(files, input) {
+    const say = $("#xSay"); say.className = "say";
+    let added = 0, failed = 0;
+    for (const f of Array.from(files || [])) {
+      if (draft.extras.length >= MAX_EXTRAS) { nudge(say, `주변 사진은 ${MAX_EXTRAS}장까지 올릴 수 있어요.`); break; }
+      say.textContent = "주변 사진을 준비하고 있어요…";
+      try { const img = await decodeImage(f, say); draft.extras.push(compress(img, 900, 120000)); added++; } catch { failed++; }
+    }
+    if (added) { draft.extrasChanged = true; draft.extrasOk = false; say.className = "say"; say.textContent = `주변 사진 ${draft.extras.length}장! 얼굴·번호판이 없는지 보고 아래 칸을 눌러요.`; }
+    if (failed && !added) nudge(say, "주변 사진을 열 수 없어요. 다시 찍어 볼까요?");
+    renderExtras(); input.value = "";
+  }
+  $("#xCam").addEventListener("change", e => addExtras(e.target.files, e.target));
+  $("#xFile").addEventListener("change", e => addExtras(e.target.files, e.target));
+  async function extraPhoto(r, i) {
+    const key = r.id + "#" + i;
+    let d = state.photoCache.get(key) || "";
+    if (!d && !r.pending) { try { d = (await api("photo", { id: r.id, idx: i })).data; if (d) state.photoCache.set(key, d); } catch {} }
+    return d;
+  }
+  async function extrasView(el, r) {
+    const n = +r.extraCount || 0; if (!el) return;
+    el.dataset.rid = r.id;
+    if (!n) { el.innerHTML = ""; return; }
+    el.innerHTML = `<div class="xview"><h4>📷 주변 사진 ${n}장</h4><div class="xgrid">${Array.from({ length: n }, (_, i) => `<img alt="주변 사진 ${i + 1}" data-i="${i}">`).join("")}</div></div>`;
+    el.onclick = e => { const im = e.target.closest(".xgrid img"); if (im) im.classList.toggle("big"); };
+    for (let i = 0; i < n; i++) {
+      const src = await extraPhoto(r, i);
+      if (el.dataset.rid !== r.id) return; // 그새 다른 기록을 열었으면 멈춰요
+      const im = el.querySelector(`img[data-i="${i}"]`); if (im && src) im.src = src;
+    }
+  }
   async function handleFile(file, input) {
     if (!file) return;
     const say = $("#photoSay"); say.className = "say"; say.textContent = "사진을 준비하고 있어요…";
@@ -895,7 +1522,7 @@ details.changes summary{cursor:pointer;font-weight:700}
   }
 
   const FILTERS = [
-    ["phase", "누구와", [["real","수업과 과제 모두"], ["all","예전 연습 기록까지"], ...PHASES_ALL.map(([k,e,l]) => [k, e + " " + l])]],
+    ["phase", "누구와", [["real","수업과 과제 모두"], ["all","예전 연습 기록까지"], ...PHASES_ALL.filter(([k]) => inVersion(k)).map(([k,e,l]) => [k, e + " " + l])]],
     ["team", "모둠", [["all","모든 모둠"], ...GROUPS.map(([g,e]) => [g, e + " " + g])]],
     ["grade", "상태", [["all","모든 상태"], ...GR.map((g,i) => [String(i), g.e + " " + g.l]), ["todo","🔍 살펴보기 전"]]],
     ["env", "주변", [["all","모든 곳"], ...ENVS.map(([k,e,l]) => [k, e + " " + l])]],
@@ -906,6 +1533,7 @@ details.changes summary{cursor:pointer;font-weight:700}
     const f = state.f;
     return rs.filter(r => {
       const ph = r.phase || "";
+      if (!inVersion(ph)) return false;
       if (f.phase === "real" ? ph === "practice" : f.phase !== "all" && ph !== f.phase) return false;
       if (onlyPhase) return true;
       if (f.team !== "all" && r.team !== f.team) return false;
@@ -955,7 +1583,7 @@ details.changes summary{cursor:pointer;font-weight:700}
   function saveDraft() {
     if (state.view !== "survey" || state.step < 1 || state.step > LAST_STEP) return;
     if (!draft.photo && !state.editId) { store.del("drain-draft"); return; }
-    const d = { ...draft, cells:[...draft.cells], types:[...draft.types], reasons:[...draft.reasons], envs:[...draft.envs], step: state.step, editId: state.editId, phase, team,
+    const d = { ...draft, extras: [], extrasChanged: false, cells:[...draft.cells], types:[...draft.types], reasons:[...draft.reasons], envs:[...draft.envs], step: state.step, editId: state.editId, phase, team,
       other: $("#otherInput").value, place: $("#placeInput").value, memo: $("#memoInput").value, why: $("#whyInput").value };
     if (!store.set("drain-draft", JSON.stringify(d))) { d.photo = null; d.thumb = null; store.set("drain-draft", JSON.stringify(d)); }
   }
@@ -1002,13 +1630,16 @@ details.changes summary{cursor:pointer;font-weight:700}
       butts: draft.types.has("butt") && draft.buttsTouched ? draft.butts : null, lidBlocked: draft.lid === "yes",
       env: [...draft.envs].join(","), memo: $("#memoInput").value.trim(), reasons: old ? (old.reasons || []) : [], why: old ? (old.why || "") : "", done: true }; // 원인은 교실 '원인 살펴보기'에서 적어요
     if (!state.editId || draft.photoChanged) { rec.photo = draft.photo; rec.thumb = draft.thumb; }
+    if (!state.editId ? draft.extras.length : draft.extrasChanged) { rec.extras = draft.extras.slice(0, MAX_EXTRAS); rec.extrasChanged = true; }
     const editing = state.editId, kind = editing ? "update" : "save";
     btn.disabled = true; btn.textContent = "저장 중… ⏳";
     let queued = false;
     try {
       const res = await api(kind, editing ? { id: editing, record: rec } : { record: rec });
       const id = res.id || editing;
-      state.reports.set(id, { ...(state.reports.get(id) || { createdAt: Date.now(), no: res.no }), id, ...rec, photo: undefined, thumb: draft.thumb, mine: true });
+      const prev = state.reports.get(id) || { createdAt: Date.now(), no: res.no };
+      state.reports.set(id, { ...prev, id, ...rec, photo: undefined, extras: undefined, extrasChanged: undefined, extraCount: rec.extras ? rec.extras.length : (prev.extraCount || 0), thumb: draft.thumb, mine: true });
+      if (rec.extras) Array.from({ length: 12 }, (_, i) => state.photoCache.delete(id + "#" + i));
       if (draft.photoChanged) state.photoCache.delete(id);
     } catch (e) {
       if (e.server) { btn.disabled = false; updateNav(); return nudge($("#envSay"), e.message || "저장이 안 됐어요. 다시 눌러요."); }
@@ -1028,12 +1659,13 @@ details.changes summary{cursor:pointer;font-weight:700}
     $("#doneText").textContent = queued
       ? "지금은 인터넷이 안 돼요. 기록은 이 기기에 잘 보관했고, 인터넷이 다시 되면 저절로 보내요. 앱을 지우거나 기록을 지우지 마세요."
       : editing ? `${numOf(editing)}번 기록을 고쳤어요.`
-      : `이 빗물받이는 '${g.l}'로 기록했어요. ${groupEmoji(team)} ${team}은 ${phase === "family" ? "가족과 함께" : "수업 시간에"} 지금까지 ${mine}곳을 조사했어요!`;
+      : `이 빗물받이는 '${g.l}'로 기록했어요. ${groupEmoji(team)} ${team}은 ${({ family: "가족과 함께", school: "학교 안에서" })[phase] || "수업 시간에"} 지금까지 ${mine}곳을 조사했어요!`;
     state.editId = null;
     onData(); goStep(DONE); if (!queued) load();
   }
   function resetDraft(keepStore) {
     draft = newDraft(); state.editId = null;
+    renderExtras(); $("#xSay").textContent = "";
     ["#otherInput","#placeInput","#memoInput"].forEach(s => $(s).value = "");
     $("#shot").innerHTML = ""; ["#photoSay","#locSay","#envSay"].forEach(s => { $(s).textContent = ""; $(s).className = "say"; });
     $("#whereBox").classList.add("hide"); $("#dupWarn").classList.add("hide"); $("#buttOut").textContent = "0";
@@ -1130,15 +1762,15 @@ details.changes summary{cursor:pointer;font-weight:700}
     const rs = filtered(allReports(), true);
     if (!rs.length) return alert("내려받을 기록이 없어요.");
     const stamp = t => { const d = new Date(t), z = n => String(n).padStart(2, "0"); return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`; };
-    const head = ["번호","날짜","학급","조사단계","모둠","위도","경도","장소","주변환경","살펴보기","색칠칸수","막힘비율(%)","상태", ...TYPES.map(t => t[2]), "기타내용","담배꽁초(개)","덮개","생각한원인","까닭(본 것)","더 본 것"];
+    const head = ["번호","날짜","학급","조사단계","모둠","위도","경도","장소","주변환경","주변사진수","살펴보기","색칠칸수","막힘비율(%)","상태", ...TYPES.map(t => t[2]), "기타내용","담배꽁초(개)","덮개","생각한원인","까닭(본 것)","더 본 것"];
     const rows = rs.map(r => [numOf(r.id), stamp(r.createdAt), CLASS_LABEL, P[r.phase] ? P[r.phase].l : "", r.team, (+r.lat).toFixed(6), (+r.lng).toFixed(6), r.place, envList(r).map(k => E[k].l).join(" / "),
-      isDone(r) ? "완료" : "전", isDone(r) ? (r.cells||[]).length : "", isDone(r) ? r.coverage : "", isDone(r) ? GR[gOf(r)].l : "", ...TYPES.map(t => (r.types||[]).includes(t[0]) ? 1 : 0), r.other, r.butts ?? "", r.lidBlocked ? "덮임" : "",
+      +r.extraCount || 0, isDone(r) ? "완료" : "전", isDone(r) ? (r.cells||[]).length : "", isDone(r) ? r.coverage : "", isDone(r) ? GR[gOf(r)].l : "", ...TYPES.map(t => (r.types||[]).includes(t[0]) ? 1 : 0), r.other, r.butts ?? "", r.lidBlocked ? "덮임" : "",
       (r.reasons||[]).map(k => R[k] ? R[k].l : k).join(" / "), r.why, r.memo]);
     const cell = v => { const s = String(v ?? ""); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
     const csv = "﻿" + [head, ...rows].map(row => row.map(cell).join(",")).join("\r\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
-    a.download = `빗물받이_${CLASS_LABEL.replace(/\s+/g, "_")}_${new Date().toISOString().slice(0,10)}.csv`;
+    a.download = `빗물받이_${CLASS_LABEL.replace(/\s+/g, "_")}_${VERSION_NAME.replace(/\s+/g, "")}_${new Date().toISOString().slice(0,10)}.csv`;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   };
 
@@ -1147,7 +1779,7 @@ details.changes summary{cursor:pointer;font-weight:700}
     const el = $("#teacherIn");
     if (!state.teacher) {
       el.innerHTML = `<p class="small">선생님 비밀번호를 넣으면 모든 기록을 고치거나 지울 수 있어요.</p>
-        <div class="tpin"><input type="password" id="pinIn" inputmode="numeric" autocomplete="off" aria-label="선생님 비밀번호"><button type="button" class="sbtn" id="pinBtn">선생님 모드 켜기</button></div><div class="say" id="pinSay"></div>`;
+        <div class="tpin"><input type="password" id="pinIn" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="선생님 비밀번호"><button type="button" class="sbtn" id="pinBtn">선생님 모드 켜기</button></div><div class="say" id="pinSay"></div>`;
       $("#pinBtn").onclick = async () => {
         const v = $("#pinIn").value.trim(); if (!v) return;
         teacherPin = v;
@@ -1158,7 +1790,7 @@ details.changes summary{cursor:pointer;font-weight:700}
     }
     const nPr = allReports().filter(r => r.phase === "practice").length;
     el.innerHTML = `<p class="ok">👩‍🏫 선생님 모드가 켜져 있어요. 기록을 눌러 고치거나 지울 수 있어요.</p>
-      <p class="small">이 앱은 ${esc(CLASS_LABEL)} 북가좌동 조사 전용이에요. 모둠 수를 바꾸려면 주소 끝에 <code>?groups=${nGroups}</code>처럼 붙여요.</p>
+      <p class="small">이 앱은 ${esc(CLASS_LABEL)} ${VERSION_NAME} 전용이에요. 모둠 수를 바꾸려면 주소 끝에 <code>?groups=${nGroups}</code>처럼 붙여요.</p>
       <div class="tbtns"><button type="button" class="sbtn" id="purgeBtn">✏️ 연습 기록 ${nPr}개 모두 지우기</button><button type="button" class="sbtn" id="tOff">선생님 모드 끄기</button></div>
       <p class="small">지운 기록은 구글 시트에 '지움' 표시만 되어 남아 있어서, 필요하면 시트에서 되살릴 수 있어요.</p>`;
     $("#purgeBtn").onclick = async () => {
@@ -1171,6 +1803,7 @@ details.changes summary{cursor:pointer;font-weight:700}
   /* ---------- detail ---------- */
   async function openDetail(id) {
     const r = state.reports.get(id); if (!r) return;
+    state.dlgId = id;
     const dlg = $("#detail"), body = $("#dlgBody"), g = GR[gOf(r)];
     const own = !r.pending && (r.mine || state.teacher), done = isDone(r);
     const btns = [];
@@ -1178,7 +1811,7 @@ details.changes summary{cursor:pointer;font-weight:700}
     if (own) btns.push(`<button type="button" class="edit" id="dlgEdit">${done ? "✏️ 고치기" : "✏️ 막힌 정도 채우기"}</button>`, `<button type="button" class="del" id="dlgDel">🗑️ 지우기</button>`);
     body.innerHTML = `
       <div class="dlg-head"><h3 id="dlgTitle">${numOf(id)}번 빗물받이</h3><button class="close" type="button" aria-label="닫기">✕</button></div>
-      <div id="dlgPhoto">${r.thumb ? `<img src="${esc(r.thumb)}" alt="빗물받이 사진" style="width:100%;border-radius:16px;filter:blur(2px)">` : ""}</div>
+      <div id="dlgPhoto">${r.thumb ? `<img src="${esc(r.thumb)}" alt="빗물받이 사진" style="width:100%;border-radius:16px;filter:blur(2px)">` : ""}</div><div id="dlgExtras"></div>
       ${done ? `<div class="face"><span class="e" aria-hidden="true">${g.e}</span><span><span class="t">${g.l}</span><br><span class="n">${COLS*rowsOf(r)}칸 중 ${(r.cells||[]).length}칸 (${+r.coverage || 0}%)</span></span></div>`
         : `<div class="face"><span class="e" aria-hidden="true">🔍</span><span><span class="t">막힌 정도를 아직 기록하지 않았어요</span><br><span class="n">✏️ 고치기로 채울 수 있어요</span></span></div>`}
       <ul class="facts">
@@ -1204,9 +1837,10 @@ details.changes summary{cursor:pointer;font-weight:700}
     }
     if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open","");
     const full = await fullPhoto(r);
-    const ph = $("#dlgPhoto"); if (!ph || !dlg.open) return;
-    const src = full || r.thumb; if (!src) return;
-    ph.innerHTML = viewPhoto(src, r, done);
+    const ph = $("#dlgPhoto"); if (!ph || !dlg.open || state.dlgId !== id) return;
+    const src = full || r.thumb;
+    if (src) ph.innerHTML = viewPhoto(src, r, done);
+    extrasView($("#dlgExtras"), r);
   }
   async function fullPhoto(r) {
     let full = state.photoCache.get(r.id) || "";
@@ -1224,6 +1858,8 @@ details.changes summary{cursor:pointer;font-weight:700}
       lid: isDone(r) ? (r.lidBlocked ? "yes" : "no") : null, envs: new Set(envList(r)) });
     $("#placeInput").value = r.place || ""; $("#otherInput").value = r.other || ""; $("#memoInput").value = r.memo || "";
     $("#buttOut").textContent = draft.butts; syncAllTiles();
+    draft.extras = []; for (let i = 0; i < (+r.extraCount || 0); i++) { const x = await extraPhoto(r, i); if (x) draft.extras.push(x); }
+    draft.extrasOk = true; draft.extrasChanged = false; renderExtras();
     $("#whereBox").classList.remove("hide"); $("#whereText").textContent = "저장된 자리에 📍가 있어요. 틀렸으면 지도를 눌러 고쳐요.";
     syncAllTiles();
     showView("survey"); goStep(1);
@@ -1283,6 +1919,7 @@ details.changes summary{cursor:pointer;font-weight:700}
       <li><span class="e" aria-hidden="true">🗑️</span><span>${esc(typeText(r)) || "쓰레기 없음"}${r.butts != null ? ` (꽁초 ${r.butts}개)` : ""}${r.lidBlocked ? " · 덮개로 덮여 있었음" : ""}</span></li>
       <li><span class="e" aria-hidden="true">📍</span><span>${esc(r.place || "장소 설명 없음")}${envList(r).length ? " · " + envText(r) : ""}</span></li>
       ${r.memo ? `<li><span class="e" aria-hidden="true">✏️</span><span>${esc(r.memo)}</span></li>` : ""}`;
+    $("#rExtras").innerHTML = "";
     $("#rPhoto").innerHTML = r.thumb ? `<img src="${esc(r.thumb)}" alt="빗물받이 사진" style="width:100%;border-radius:16px;filter:blur(2px)">` : "";
     $("#iList").classList.add("hide"); $("#rDone").classList.add("hide"); $("#rView").classList.remove("hide");
     updateNav(); window.scrollTo({top:0});
@@ -1290,6 +1927,7 @@ details.changes summary{cursor:pointer;font-weight:700}
     if (state.rId !== id) return;
     const src = full || r.thumb; if (!src) return;
     $("#rPhoto").innerHTML = viewPhoto(src, r, true);
+    extrasView($("#rExtras"), r);
   }
   $("#rBack").onclick = () => showRList();
   $("#rListBtn").onclick = () => showRList();
